@@ -170,10 +170,13 @@ stringtie -p 20 -o transcripts.gtf merged.bam
 gffread -w transcripts.fasta -g Binsularis_primary_chromosomes.fasta transcripts.gtf
 ```
 
-We can predict CDSs from transcript o design a species-specific protein set to be used as evidence in GALBA. To do this, we will use [CodAn](https://github.com/pedronachtigall/CodAn) ([Nachtigall et al., 2020](https://doi.org/10.1093/bib/bbaa045)) with the vertebrate model designed to identify full-length CDSs.
+We can predict CDSs from transcript o design a species-specific protein set to be used as evidence in GALBA. To do this, we will use [CodAn](https://github.com/pedronachtigall/CodAn) ([Nachtigall et al., 2020](https://doi.org/10.1093/bib/bbaa045)) with the vertebrate model designed to identify full-length CDSs. CodAn is a tool designed to predict CDSs with high accuracy of transcripts from Eukaryote species using pre-trained models.
 ```
-wget https://github.com/pedronachtigall/CodAn/blob/master/models/VERT_full.zip
+# download and unzip the vertebrate full model
+wget https://github.com/pedronachtigall/CodAn/raw/refs/heads/master/models/VERT_full.zip
 unzip VERT_full.zip
+
+# predict CDSs
 codan.py -t transcripts.fasta -o CodAn_output/ -m VERT_full/
 ```
 
