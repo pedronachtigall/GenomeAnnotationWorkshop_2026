@@ -26,13 +26,13 @@ By the end of this course, you will be able to:
 
 | Category | Tools Used |
 | :--- | :--- |
-| **Repeat Masking** | RepeatModeler, RepeatMasker |
-| **Read Alignment** | HISAT2, SAMtools |
-| **Structural Annotation** | GALBA, Tiberius, ToxCodAn-Genome |
-| **Functional Annotation** | eggNOG-mapper, InterProScan |
-| **Quality Control & Stats** | BUSCO, AGAT |
+| **Repeat masking** | RepeatModeler, RepeatMasker |
+| **RNA-seq alignment & analysis** | HISAT2, SAMtools, fastp, StringTie, CodAn |
+| **Structural annotation** | GALBA, Tiberius, ToxCodAn-Genome |
+| **Functional annotation** | eggNOG-mapper, InterProScan |
+| **Quality control & stats** | BUSCO, AGAT |
 | **Visualization** | IGV, JBrowse, Geneious (paid) |
-| **Misc** | BEDtools, GFFread, miniprot, BLAST, seqkit, fastp, StringTie |
+| **Misc** | BEDtools, GFFread, miniprot, BLAST, seqkit |
 
 Note: most tools are open-source and freely available.
 
