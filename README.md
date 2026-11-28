@@ -127,16 +127,53 @@ The raw data data we used to generate the files for the case study are listed be
 | SB1851_VG_rna | RNA-seq | SRR32358140 |
 | SB1851_Kidney_rna | RNA-seq | SRR32358148 |
 
+<details>
+<summary>Expand "Commands to download RNA-seq data and trim adapters" </summary>
+
+We have made a subset of both datasets available here, but find the commands needed to download the raw data and trim adapters below.
+```
+# download data from SRA/NCBI
+fasterq-dump --split-files SRR32358140
+fasterq-dump --split-files SRR32358148
+
+# trim reads
+fastp --compression 4 -i SRR32358140_R1.fastq.gz -I SRR32358140_R2.fastq.gz -o VG_R1.trimmed.fastq.gz -O VG_R2.trimmed.fastq.gz
+fastp --compression 4 -i SRR32358148_R1.fastq.gz -I SRR32358148_R2.fastq.gz -o Kidney_R1.trimmed.fastq.gz -O Kidney_R2.trimmed.fastq.gz
+```
+
+</details>
+<br>
+
+The commands to index the genome, map RNA-seq reads, and retrieve transcripts:
 ```
 # index the genome
+hisat2-build -p 20 ../assembly/genome.fasta GINDEX
 
 # map reads
+hisat2 -p 20 --rg-id ${SAMPLE} --rg SM:${SAMPLE} --summary-file ${SAMPLE}_hisat2_summary.txt -x GINDEX -1 ${SAMPLE}_R1_val_1.fastq.gz -2 ${SAMPLE}_R2_val_2.fastq.gz -S ${SAMPLE}.sam
+samtools view -@ 20 -b -S -o ${SAMPLE}.bam ${SAMPLE}.sam
+rm ${SAMPLE}.sam
+samtools view -@ 20 -b -F 4 ${SAMPLE}.bam > ${SAMPLE}_mapped.bam
+rm ${SAMPLE}.bam
+samtools sort -@ 20 ${SAMPLE}_mapped.bam -o ${SAMPLE}_mapped.sorted.bam"
+rm ${SAMPLE}_mapped.bam
+samtools index ${SAMPLE}_mapped.sorted.bam
+
+# merge bam files from more than one RNA-seq dataset
+samtools merge -o merged.bam *.mapped.sorted.bam
+samtools index merged.bam
 
 # retrieve transcripts
-
-# predict CDSs
+stringtie -p 20 -o transcripts.gtf merged.bam
+gffread -w transcripts.fasta -g Binsularis_primary_chromosomes.fasta transcripts.gtf
 ```
 
+We can predict CDSs from transcript o design a species-specific protein set to be used as evidence in GALBA. To do this, we will use [CodAn](https://github.com/pedronachtigall/CodAn) ([Nachtigall et al., 2020](https://doi.org/10.1093/bib/bbaa045)) with the vertebrate model designed to identify full-length CDSs.
+```
+wget https://github.com/pedronachtigall/CodAn/blob/master/models/VERT_full.zip
+unzip VERT_full.zip
+codan.py -t transcripts.fasta -o CodAn_output/ -m VERT_full/
+```
 
 
 #### ToxCodAn-Genome
