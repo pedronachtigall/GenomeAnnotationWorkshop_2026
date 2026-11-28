@@ -32,7 +32,7 @@ By the end of this course, you will be able to:
 | **Functional Annotation** | eggNOG-mapper, InterProScan |
 | **Quality Control & Stats** | BUSCO, AGAT |
 | **Visualization** | IGV, JBrowse, Geneious (paid) |
-| **Misc** | BEDtools, GFFread, miniprot, BLAST, seqkit |
+| **Misc** | BEDtools, GFFread, miniprot, BLAST, seqkit, fastp, StringTie |
 
 Note: most tools are open-source and freely available.
 
@@ -116,9 +116,11 @@ A complete pipeline with commands and scripts used to perform the repeat annotat
 Using Tiberius
 
 #### evidence-based
+There are tools designed to perform gene annotation using evidences, such as proteins and transcriptomic data. Here, we will use [GALBA](https://github.com/Gaius-Augustus/GALBA), which is a pipeline for fully automated prediction of protein coding gene structures with AUGUSTUS in novel eukaryotic genomes for the scenario where high quality proteins from one or several closely related species are available.
 
-Using GALBA
+##### Design a protein set from closely related species
 
+##### Design of a species-specific protein set using RNA-seq data from one or more tissues
 We will use RNA-seq evidence from two tissues for this tutorial, but using more tissues is recommended to improve the gene annotation. Specifically, we will use RNA-seq obtained from venom gland and kidney tissues. You can check all other RNA-seq data available for our model species [here](https://github.com/pedronachtigall/Binsularis_genome/tree/main#estimate-expression-level), if you want to give it a try with more datasets.
 
 The raw data data we used to generate the files for the case study are listed below:
