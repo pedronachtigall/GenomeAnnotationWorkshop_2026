@@ -119,6 +119,24 @@ Using Tiberius
 There are tools designed to perform gene annotation using evidences, such as proteins and transcriptomic data. Here, we will use [GALBA](https://github.com/Gaius-Augustus/GALBA), which is a pipeline for fully automated prediction of protein coding gene structures with AUGUSTUS in novel eukaryotic genomes for the scenario where high quality proteins from one or several closely related species are available.
 
 ##### Design a protein set from closely related species
+Survey protein databases to retrieve protein sequences from closely related species to be used as protein evidence. Here, we will use protein sequences available from some snakes and lizard species available at NCBI and ENSEMBL databases. But you can survey more species and databases to have a nice set of protein sequences as evidence for your target lineage.
+
+```
+#snakes
+wget https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/039/797/435/GCA_039797435.1_Cadamanteus_3dDNAHiC_1.2/GCA_039797435.1_Cadamanteus_3dDNAHiC_1.2_protein.faa.gz
+wget https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/009/769/535/GCF_009769535.1_rThaEle1.pri/GCF_009769535.1_rThaEle1.pri_protein.faa.gz
+wget https://ftp.ensembl.org/pub/release-115/fasta/naja_naja/pep/Naja_naja.Nana_v5.pep.all.fa.gz
+
+#lizards
+wget https://ftp.ensembl.org/pub/release-115/fasta/anolis_carolinensis/pep/Anolis_carolinensis.AnoCar2.0v2.pep.all.fa.gz
+wget https://ftp.ensembl.org/pub/release-115/fasta/pogona_vitticeps/pep/Pogona_vitticeps.pvi1.1.pep.all.fa.gz
+wget https://ftp.ensembl.org/pub/release-115/fasta/varanus_komodoensis/pep/Varanus_komodoensis.ASM479886v1.pep.all.fa.gz
+
+zcat *.fa.gz > snake_lizard.protein.fasta
+```
+
+ - Tip: we can also use the protein sequences available at the BUSCO database for your target lineages, which consists in a set of orthologous conserved proteins detected at single loci in most genomes available for that specific lineage. You can read more about the BUSCO tool and its databases [here](https://busco.ezlab.org/busco_userguide.html).
+
 
 ##### Design of a species-specific protein set using RNA-seq data from one or more tissues
 We will use RNA-seq evidence from two tissues for this tutorial, but using more tissues is recommended to improve the gene annotation. Specifically, we will use RNA-seq obtained from venom gland and kidney tissues. You can check all other RNA-seq data available for our model species [here](https://github.com/pedronachtigall/Binsularis_genome/tree/main#estimate-expression-level), if you want to give it a try with more datasets.
@@ -182,8 +200,12 @@ codan.py -t transcripts.fasta -o CodAn_output/ -m VERT_full/
 
 ##### Generate the final protein set
 
-##### Run GALBA to perform gene annotation
 
+##### Run GALBA to perform gene annotation
+The command to run GALBA with the final protein set as evidence:
+```
+galba.pl --threads 20 --genome=genome.soft.masked.fasta --prot_seq=FINALProteinDB.fasta
+```
 
 #### ToxCodAn-Genome
 In our case study, we aim to have a comprehensive and accurate annotation of venom genes. Then, we can take advantage of [ToxCodAn-Genome](https://github.com/pedronachtigall/ToxCodAn-Genome), which is a tool designed specifically to handle the issues related to venom gene annotation ([Nachtigall et al., 2024](https://doi.org/10.1093/gigascience/giad116)). ToxCodAn-Genome has its own [guide](https://github.com/pedronachtigall/ToxCodAn-Genome/tree/main/Guide) to annotate toxin genes, which can be used as a resource for your future projects. For now, we will keep it a bit simple due to time constraints.
