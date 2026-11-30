@@ -24,7 +24,7 @@ By the end of this course, you will be able to:
 
 ## 🛠️ Prerequisites & Software Environment
 
-| Category | Tools Used |
+| Category | Tools used |
 | :--- | :--- |
 | **Repeat masking** | RepeatModeler, RepeatMasker |
 | **RNA-seq alignment & analysis** | HISAT2, SAMtools, fastp, StringTie, CodAn |
@@ -35,6 +35,12 @@ By the end of this course, you will be able to:
 | **Misc** | BEDtools, GFFread, miniprot, BLAST, seqkit |
 
 Note: most tools are open-source and freely available.
+
+<details>
+<summary>Expand "Installing tools" </summary>
+
+</details>
+<br>
 
 ## 🐍 Case study - Venom gene annotation of *Bothrops insularis*
 We will use the Golden lancehead (*Bothrops insularis*) as a model for this tutorial ([Nachtigall et al., 2026](https://doi.org/10.1093/gbe/evaf243)). This species is a venomous snake and has venom genes that comprise complex genomic regions, which suits well as a case study to manually inspect gene annotation.
@@ -149,10 +155,10 @@ zcat *.fa.gz > snake_lizard.protein.fasta
 We will use RNA-seq evidence from two tissues for this tutorial, but using more tissues is recommended to improve the gene annotation. Specifically, we will use RNA-seq obtained from venom gland and kidney tissues. You can check all other RNA-seq data available for our model species [here](https://github.com/pedronachtigall/Binsularis_genome/tree/main#estimate-expression-level), if you want to give it a try with more datasets.
 
 The raw data data we used to generate the files for the case study are listed below:
-| Sample ID | Data type | NCBI accession |
-| :-------- | :-------: | :------------: | 
-| SB1851_VG_rna | RNA-seq | SRR32358140 |
-| SB1851_Kidney_rna | RNA-seq | SRR32358148 |
+| Sample ID | Data type | NCBI accession | Files in "rnaseq" folder |
+| :-------- | :-------: | :------------: | :------------: | 
+| SB1851_VG_rna | RNA-seq | SRR32358140 | VG_R1.fastq.gz,VG_R2.fastq.gz |
+| SB1851_Kidney_rna | RNA-seq | SRR32358148 | Kidney_R1.fastq.gz,Kidney_R2.fastq.gz |
 
 <details>
 <summary>Expand "Commands to download RNA-seq data and trim adapters" </summary>
@@ -177,7 +183,8 @@ The commands to index the genome, map RNA-seq reads, and retrieve transcripts:
 hisat2-build -p 20 ../assembly/genome.fasta GINDEX
 
 # map reads
-hisat2 -p 20 --rg-id ${SAMPLE} --rg SM:${SAMPLE} --summary-file ${SAMPLE}_hisat2_summary.txt -x GINDEX -1 ${SAMPLE}_R1_val_1.fastq.gz -2 ${SAMPLE}_R2_val_2.fastq.gz -S ${SAMPLE}.sam
+for SAMPLE in VG Kidney; do
+hisat2 -p 20 --rg-id ${SAMPLE} --rg SM:${SAMPLE} --summary-file ${SAMPLE}_hisat2_summary.txt -x GINDEX -1 ../rnaseq/${SAMPLE}_R1.fastq.gz -2 ../rnaseq/${SAMPLE}_R2.fastq.gz -S ${SAMPLE}.sam
 samtools view -@ 20 -b -S -o ${SAMPLE}.bam ${SAMPLE}.sam
 rm ${SAMPLE}.sam
 samtools view -@ 20 -b -F 4 ${SAMPLE}.bam > ${SAMPLE}_mapped.bam
@@ -185,6 +192,7 @@ rm ${SAMPLE}.bam
 samtools sort -@ 20 ${SAMPLE}_mapped.bam -o ${SAMPLE}_mapped.sorted.bam"
 rm ${SAMPLE}_mapped.bam
 samtools index ${SAMPLE}_mapped.sorted.bam
+done
 
 # merge bam files from more than one RNA-seq dataset
 samtools merge -o merged.bam *.mapped.sorted.bam
