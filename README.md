@@ -200,7 +200,7 @@ The raw data data we used to generate the files for the case study are listed be
 <details>
 <summary>Expand "Commands to download RNA-seq data and trim adapters" </summary>
 
-We have made a subset of both datasets available here, but find the commands needed to download the raw data and trim adapters below.
+We have made a subset of both datasets available here, but find the commands needed to download the raw data and trim adapters below. To download data from SRA/NCBI using fasterq-dump, you will need to install the [SRA Toolkit](https://github.com/ncbi/sra-tools).
 ```
 # download data from SRA/NCBI
 fasterq-dump --split-files SRR32358140
