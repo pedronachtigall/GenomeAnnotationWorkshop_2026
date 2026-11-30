@@ -1,4 +1,4 @@
-### Commands to generate the study case
+### Commands to generate files for the case study
 
 ```bash
 wget https://figshare.com/ndownloader/files/52416596 -O Binsularis_primary_chromosomes.fasta.gz
