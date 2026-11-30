@@ -77,7 +77,42 @@ First, clone this repository to your computer, move to the data folder, and crea
 git clone https://github.com/pedronachtigall/GenomeAnnotationWorkshop_2026
 cd GenomeAnnotationWorkshop_2026/data/
 mkdir results && cd results/
+
+# decompress the genome files to be used in the analysis
+gzip -d ../assembly/*.fasta.gz
 ```
+
+Before starting, it is important to know about the file formats commonly used in the gene annotation process, such as FASTA/Q, GFF/GTF, BED and SAM/BAM. If you are not familiar with these file formats, expand the summary below to learn more about them. If these formats don't give you nightmares, just move to the next step!
+
+<details>
+<summary>Expand "File formats" </summary>
+
+**FASTA & FASTQ***
+
+FASTA is a simple, plain-text format used to store seqeunces. It is mainly used for genome assemblies, genes, and protein databases. Each entry consists of two parts: (1) the header, which starts with a ">" symbol followed by a sequence ID and description; and (2) the sequence, which comprises of nucleotide (A, C, G, T/U) or amino acid single-letter codes. See the example below:
+```
+>seq1 Human beta-globin gene
+ATGGTGCACCTGACTCCTGAGGAGAAGTCTGCCGTTACTGCCCTGTGGGGCAAGGTGAAC
+```
+
+FASTQ is the standard output format from next-generation sequencing (NGS) machines. Because raw sequencing can introduce errors, FASTQ pairs each base with a confidence score. Every read takes up four lines: (1) the header, which starts with "@" followed by the read identifier and run metadata; (2) the sequence, which consists of the raw nucleotide sequence read (A, C, G, T, or N for unknown); (3) the separator line, which starts with a "+" sign and may contain details or notes about the run or sample (it is commonly empty); and (4) the quality, which consists of a string of ASCII characters—equal in length to the sequence—encoding the Phred quality score (error probability) for each base. See the example below:
+```
+@C00127:168:HL32FBCX3:2:2206:19317:48654
+CTAAATACTCCAGGATTCGAACCTGGGACTCCTGCATGTTAGGCAGTTGTCTTAACCTCTACACCACTGGGTGCCTATATTTTTATCTGCTTTTCCTGGCTATATACCGGTATCTCATTTTCCAATTTCCCAAAAAAAGGAAAACAAACAT
++
+GGGAGGGGGGGIGGGIIIIGIIGIIIGIIIIIIIGIIIIIIIGIGIIIIIIIIGIGIIIIIIGGGGGIIIIIGGIIGIGIGGGGGGGIGIIIIIGIIIIIIGGGIGGGIIIGIIIIIIIGGGGGIGIIGGIGGGGGIIIIIIIGIGIGIIG
+```
+
+
+**GFF and GTF**
+https://www.ncbi.nlm.nih.gov/genbank/genomes_gff/
+
+**BED**
+
+**SAM & BAM**
+
+</details>
+<br>
 
 ### Repeat annotation
 The repeat annotation identify repetitive DNA, such as transposons and simple repeats, that can inflate substantially the number of false positives in the gene annotation step because repetitive elements often mimic coding signals or attract misleading sequence alignments. To handle such issue, we can soft-mask the genome by indicating repetitive regions with lower case. It allow gene annotation tools to take into account repetitive sequences without losing real coding regions. Soft-masking a genome means to lower case letters that represent repetitive sequences (see the example below). To soft-mask a genome, we first need to identify the repetitive regions through a step known as repeat annotation.
