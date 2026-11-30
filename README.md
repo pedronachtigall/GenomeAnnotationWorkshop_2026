@@ -45,7 +45,7 @@ This genome has 18 chromosomes, but we will use two chromosomes containing two t
 
 SVMPs and PLA2s are gene families detected in tandem arrays (ranging from 2 to 36 copies side-by-side) in the genome of vipers and represent regions hard to annotate due to high similarity of paralog copies and close physical distance between genes. These duplications usually are accompanied by repetitive regions, which adds another layer of complexity on the genome annotation process.
 
-To make it easier for the workshop, most files were previously subset and are in the subdirectory named "data" as follow:
+To make it easier for the workshop, most files were previously subset and are in the subdirectory named "data". See the structure below:
 ```text
 GenomeAnnotationWorkshop_2026/
 ├── data/
@@ -65,6 +65,13 @@ GenomeAnnotationWorkshop_2026/
  - The data is based on real sources and it was subset for teaching reasons. Remember that it is not completed. 
 
 ## Getting started
+
+First, clone this repository to your computer, move to the data folder, and create a folder named "results".
+```
+git clone https://github.com/pedronachtigall/GenomeAnnotationWorkshop_2026
+cd GenomeAnnotationWorkshop_2026/data/
+mkdir results && cd results/
+```
 
 ### Repeat annotation
 The repeat annotation identify repetitive DNA, such as transposons and simple repeats, that can inflate substantially the number of false positives in the gene annotation step because repetitive elements often mimic coding signals or attract misleading sequence alignments. To handle such issue, we can soft-mask the genome by indicating repetitive regions with lower case. It allow gene annotation tools to take into account repetitive sequences without losing real coding regions. Soft-masking a genome means to lower case letters that represent repetitive sequences (see the example below). To soft-mask a genome, we first need to identify the repetitive regions through a step known as repeat annotation.
@@ -209,6 +216,20 @@ galba.pl --threads 20 --genome=genome.soft.masked.fasta --prot_seq=FINALProteinD
 
 #### ToxCodAn-Genome
 In our case study, we aim to have a comprehensive and accurate annotation of venom genes. Then, we can take advantage of [ToxCodAn-Genome](https://github.com/pedronachtigall/ToxCodAn-Genome), which is a tool designed specifically to handle the issues related to venom gene annotation ([Nachtigall et al., 2024](https://doi.org/10.1093/gigascience/giad116)). ToxCodAn-Genome has its own [guide](https://github.com/pedronachtigall/ToxCodAn-Genome/tree/main/Guide) to annotate toxin genes, which can be used as a resource for your future projects. For now, we will keep it a bit simple due to time constraints.
+
+Our target species is a viper and we will use the Viperidae database avialable. For this tutorial, we will use only this database as a source for annotation of toxin genes, but ToxCodAn-Genome has a parameter to include a species- or target-specific database (created by the user) or transcriptomic data from the venom tissue (parameter ```-C```). For instance, we can assemble the transcripts using the venom gland RNA-seq and perform prediction of toxin CDSs using a tool designed specifically to analyze snake venom gland transcriptomics, [ToxCodAn](https://github.com/pedronachtigall/ToxCodAn) ([Nachtigall et al. 2021](https://doi.org/10.1093/bib/bbab095)). See the "[Custom toxin database](https://github.com/pedronachtigall/ToxCodAn-Genome/tree/main/Guide#custom-toxin-database)" section in ToxCodAn-Genome's guide for better details.
+
+Commands for the current tutorial:
+```
+# download the Viperidae database
+wget https://raw.githubusercontent.com/pedronachtigall/ToxCodAn-Genome/main/Databases/Viperidae_db.fasta
+
+# run ToxCodAn-Genome
+toxcodan-genome.py -c 6 -g ../assembly/genome.fasta -d Viperidae_db.fasta
+```
+
+- Note: ToxCodAn-Genome was designed to annotate toxin genes, but it can be applied to annotate analogous cases of functional gene categories presenting similar genomic features to those observed in toxin families. For example, chemosensory genes, opsin genes, olfactory receptor genes, major histocompatibility complex genes, fetuin metalloproteinase inhibitor genes, hox genes, and any other gene family expanded during evolution and adaptation of lineages can be annotated by this tool. You may just need to create specific databases for you case study.
+
 
 ### Manual inspection of complex regions
 
