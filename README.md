@@ -108,15 +108,17 @@ GGGAGGGGGGGIGGGIIIIGIIGIIIGIIIIIIIGIIIIIIIGIGIIIIIIIIGIGIIIIIIGGGGGIIIIIGGIIGIGI
 
 GFF (General Feature Format) and GTF (Gene Transfer Format) are standard, 9-column tab-delimited text files used to map the locations and structures of genomic features (such as genes, exons, and transcripts) onto a genome assembly (or any type of biological sequence). Both share identical first eight columns using 1-based coordinates, differing mainly in how they organize relationships in the ninth column. Find more details about all the features and attributes [here](https://www.ncbi.nlm.nih.gov/genbank/genomes_gff/).
 
-The 9-column follow the template: ```<seqname> <source> <feature> <start> <end> <score> <strand> <frame> [attributes]```
+The 9-column has the following template:
 
-Quickly, the main differences between GTF and GFF:
+```<seqname> <source> <feature> <start> <end> <score> <strand> <frame> [attributes]```
+
+In brief, the main differences between GTF and GFF are:
 | Feature | GFF | GTF |
 | :------ | :--: | :--: |
-| Column 9 Syntax | `key=value;` : pairs separated by semicolons. | `key "value";` : pairs with values in quotes. |
-| Hierarchy Linking | Explicit parent-child links using ID and Parent tags. | Implicit grouping by sharing identical gene_id and transcript_id tags. |
+| Column 9 syntax | `key=value;` : pairs separated by semicolons. | `key "value";` : pairs with values in quotes. |
+| Hierarchy linking | Explicit parent-child links using ID and Parent tags. | Implicit grouping by sharing identical gene_id and transcript_id tags. |
 
-Example for an annotation of a gene with 3 exons comprising the CDS:
+Example for an annotation of a gene with 3 exons comprising the CDSs:
 ```text
 seq1            ..................................
 gene1            ================================    ID=gene1
@@ -137,7 +139,7 @@ seq1    ann    CDS    25    26    Parent=mRNA1
 seq1    ann    three_prime_UTR    26    33    Parent=mRNA1
 ```
 
-Whereas in a GTF, it will translate to:
+In a GTF, it will translate to:
 ```text
 seq1    ann    gene    2    33    gene_id "gene1";
 seq1    ann    mRNA    2    32    gene_id "gene1"; transcript_id "gene1.t1";
@@ -147,7 +149,6 @@ seq1    ann    CDS    9    13    gene_id "gene1"; transcript_id "gene1.t1";
 seq1    ann    CDS    25    26    gene_id "gene1"; transcript_id "gene1.t1";
 seq1    ann    three_prime_UTR    26    33    gene_id "gene1"; transcript_id "gene1.t1";
 ```
-
 
 
 **BED**
@@ -210,7 +211,7 @@ A complete pipeline with commands and scripts used to perform the repeat annotat
 
 #### *ab initio*
 
-Using Tiberius
+Using Tiberius or Helixer
 
 #### evidence-based
 There are tools designed to perform gene annotation using evidences, such as proteins and transcriptomic data. Here, we will use [GALBA](https://github.com/Gaius-Augustus/GALBA), which is a pipeline for fully automated prediction of protein coding gene structures with AUGUSTUS in novel eukaryotic genomes for the scenario where high quality proteins from one or several closely related species are available.
@@ -324,6 +325,8 @@ toxcodan-genome.py -c 6 -g ../assembly/genome.fasta -d Viperidae_db.fasta
 
 
 ### Manual inspection of complex regions
+As mentioned before, gene annotation tools can accurately annotate most genes, mainly genes that are single loci (i.e., genes that contains only one copy in the genome). For genes that are highly duplicated and comprising a tandem array (i.e., two or more copies of the same gene located side by side), these tools often fail due to features comprising these genomic regions. In this sense, we need to manually inspect such genomic regions to ensure a comprehensive and error-free gene annotation.
+
 
 
 
