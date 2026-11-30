@@ -105,7 +105,50 @@ GGGAGGGGGGGIGGGIIIIGIIGIIIGIIIIIIIGIIIIIIIGIGIIIIIIIIGIGIIIIIIGGGGGIIIIIGGIIGIGI
 
 
 **GFF and GTF**
-https://www.ncbi.nlm.nih.gov/genbank/genomes_gff/
+
+GFF (General Feature Format) and GTF (Gene Transfer Format) are standard, 9-column tab-delimited text files used to map the locations and structures of genomic features (such as genes, exons, and transcripts) onto a genome assembly (or any type of biological sequence). Both share identical first eight columns using 1-based coordinates, differing mainly in how they organize relationships in the ninth column. Find more details about all the features and attributes [here](https://www.ncbi.nlm.nih.gov/genbank/genomes_gff/).
+
+The 9-column follow the template: ```<seqname> <source> <feature> <start> <end> <score> <strand> <frame> [attributes]```
+
+Quickly, the main differences between GTF and GFF:
+| Feature | GFF | GTF |
+| :------ | :--: | :--: |
+| Column 9 Syntax | `key=value;` : pairs separated by semicolons. | `key "value";` : pairs with values in quotes. |
+| Hierarchy Linking | Explicit parent-child links using ID and Parent tags. | Implicit grouping by sharing identical gene_id and transcript_id tags. |
+
+Example for an annotation of a gene with 3 exons comprising the CDS:
+```text
+seq1            ..................................
+gene1            ================================    ID=gene1
+mRNA1            ================================    ID=mRNA1;Parent=gene1
+five_prime_UTR   ==                                  Parent=mRNA1
+CDS1               ==....=====...........==          Parent=mRNA1 (3 rows)
+three_prime_UTR                            ======    Parent=mRNA1
+```
+
+In a GFF, it will translate to:
+```text
+seq1    ann    gene    2    33    ID=gene1
+seq1    ann    mRNA    2    32    ID=mRNA1;Parent=gene1
+seq1    ann    five_prime_UTR    2    3    Parent=mRNA1
+seq1    ann    CDS    3    4    Parent=mRNA1
+seq1    ann    CDS    9    13    Parent=mRNA1
+seq1    ann    CDS    25    26    Parent=mRNA1
+seq1    ann    three_prime_UTR    26    33    Parent=mRNA1
+```
+
+Whereas in a GTF, it will translate to:
+```text
+seq1    ann    gene    2    33    gene_id "gene1";
+seq1    ann    mRNA    2    32    gene_id "gene1"; transcript_id "gene1.t1";
+seq1    ann    five_prime_UTR    2    3    gene_id "gene1"; transcript_id "gene1.t1";
+seq1    ann    CDS    3    4    gene_id "gene1"; transcript_id "gene1.t1";
+seq1    ann    CDS    9    13    gene_id "gene1"; transcript_id "gene1.t1";
+seq1    ann    CDS    25    26    gene_id "gene1"; transcript_id "gene1.t1";
+seq1    ann    three_prime_UTR    26    33    gene_id "gene1"; transcript_id "gene1.t1";
+```
+
+
 
 **BED**
 
