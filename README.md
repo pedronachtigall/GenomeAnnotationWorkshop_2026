@@ -32,7 +32,7 @@ By the end of this course, you will be able to:
 | **Functional annotation** | eggNOG-mapper, InterProScan |
 | **Quality control & stats** | BUSCO, AGAT |
 | **Visualization** | IGV, JBrowse, Geneious (paid) |
-| **Misc** | BEDtools, GFFread, miniprot, BLAST, seqkit |
+| **Misc** | BEDtools, GFFread, miniprot, BLAST |
 
 Note: most tools are open-source and freely available.
 
@@ -87,9 +87,9 @@ Before starting, it is important to know about the file formats commonly used in
 <details>
 <summary>Expand "File formats" </summary>
 
-**FASTA & FASTQ***
+**FASTA & FASTQ**
 
-FASTA is a simple, plain-text format used to store seqeunces. It is mainly used for genome assemblies, genes, and protein databases. Each entry consists of two parts: (1) the header, which starts with a ">" symbol followed by a sequence ID and description; and (2) the sequence, which comprises of nucleotide (A, C, G, T/U) or amino acid single-letter codes. See the example below:
+FASTA is a simple, plain-text format used to store sequences. It is mainly used for genome assemblies, genes, and protein databases. Each entry consists of two parts: (1) the header, which starts with a ">" symbol followed by a sequence ID and description; and (2) the sequence, which comprises of nucleotide (A, C, G, T/U) or amino acid single-letter codes. See the example below:
 ```
 >seq1 Human beta-globin gene
 ATGGTGCACCTGACTCCTGAGGAGAAGTCTGCCGTTACTGCCCTGTGGGGCAAGGTGAAC
@@ -138,7 +138,7 @@ BuildDatabase -name Bothrops_insularis -engine ncbi genomes.fasta
 RepeatModeler -pa 20 -engine ncbi -database Bothrops_insularis
 
 # add a prefix
-cat Bothrops_insularis-families.fa | seqkit fx2tab | awk '{ print "Binsularis_"$0 }' | seqkit tab2fx > Bothrops_insularis-families.prefix.fa
+sed 's/>/>Binsularis_/g' Bothrops_insularis-families.fa > Bothrops_insularis-families.prefix.fa
 
 # download the snakes TE set available and merge to the species-specific library
 wget https://raw.githubusercontent.com/pedronachtigall/Repeat-annotation-pipeline/refs/heads/main/TElibs/BovB_CR1_TElib.fasta
@@ -149,6 +149,8 @@ cat Bothrops_insularis-families.prefix.fa BovB_CR1_TElib.fasta Boa_Snakes_Known_
 RepeatMasker -pa 20 -gff -s -a -inv -no_is -norna -xsmall -nolow -div 40 -lib Binsu_curated_TElib.fasta -cutoff 225 genome.fasta
 
 ```
+
+- The `-pa` parameter in RepeatModeler and RepeatMasker refers to the number of threads to use. Set it accordingly to your machine.
 
 </details>
 <br>
