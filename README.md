@@ -152,7 +152,11 @@ seq1    ann    three_prime_UTR    26    33    gene_id "gene1"; transcript_id "ge
 
 **BED**
 
+BED (Browser Extensible Data) is a lightweight, tab-delimited text format used to define genomic regions and may specify how they should be displayed in genome browsers. Unlike GFF/GTF, which describe complex gene hierarchies, BED focuses on simple coordinates. A BED file requires at least 3 columns (<sequence_id><start><end>) and supports up to 12 columns to include more information about the region. Please, refer to this [link](https://genome.ucsc.edu/FAQ/FAQformat.html#format1) in UCSC for more details.
+
 **SAM & BAM**
+
+SAM (Sequence Alignment/Map) and BAM (Binary Alignment/Map) are the standard file formats used to store nucleotide sequencing reads aligned to a reference genome. It basically contains the aligned regions between the reads and the reference by also keeping the mapping quality and other details about the alignment that can be relevant for downstream analysis. SAM is a human-readable, tab-delimited plain-text file. Because sequencing files contain millions of reads, SAM files are massive and slow to process, making them mainly useful for quick inspection or piping data between tools. BAM is the compressed, binary (BGZF) equivalent of SAM. It is much smaller, faster for computers to read, and can be indexed (.bai) for instant random access to specific genomic regions. Please, refer to this [link](https://genome.ucsc.edu/goldenPath/help/bam.html) in UCSC for more details
 
 </details>
 <br>
