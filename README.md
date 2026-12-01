@@ -239,7 +239,7 @@ wget https://ftp.ensembl.org/pub/release-115/fasta/varanus_komodoensis/pep/Varan
 zcat *.fa.gz > snake_lizard.protein.fasta
 ```
 
- - Tip: we can also use the protein sequences available at the BUSCO database for your target lineages, which consists in a set of orthologous conserved proteins detected at single loci in most genomes available for that specific lineage. You can read more about the BUSCO tool and its databases [here](https://busco.ezlab.org/busco_userguide.html).
+ - *Tip*: we can also use the protein sequences available at the BUSCO database for your target lineages, which consists in a set of orthologous conserved proteins detected at single loci in most genomes available for that specific lineage. For instance, our target species is a snake and BUSCO has a set of proteins available for squamates (which comprise lizards and snakes) and it can be used to complement the protein database used as evidence for the gene annotation. You can read more about the BUSCO tool and its databases [here](https://busco.ezlab.org/busco_userguide.html). 
 
 
 ##### Design of a species-specific protein set using RNA-seq data from one or more tissues
@@ -294,6 +294,8 @@ stringtie -p 20 -o transcripts.gtf merged.bam
 gffread -w transcripts.fasta -g Binsularis_primary_chromosomes.fasta transcripts.gtf
 ```
 
+- The `-p` and `-@` parameters refer to the number of threads to use. Set it accordingly to your machine.
+
 We can predict CDSs from transcript o design a species-specific protein set to be used as evidence in GALBA. To do this, we will use [CodAn](https://github.com/pedronachtigall/CodAn) ([Nachtigall et al., 2020](https://doi.org/10.1093/bib/bbaa045)) with the vertebrate model designed to identify full-length CDSs. CodAn is a tool designed to predict CDSs with high accuracy of transcripts from Eukaryote species using pre-trained models.
 ```
 # download and unzip the vertebrate full model
@@ -305,13 +307,20 @@ codan.py -t transcripts.fasta -o CodAn_output/ -m VERT_full/
 ```
 
 ##### Generate the final protein set
+Here, we will merge the proteins downloaded from squamates and the species-specific proteins predicted from the transcriptomic data. But you take advantage of any other source of proteins for your target lineage.
 
+```
+cat CodAn_output/PEP_sequences.fasta snake_lizard.protein.fasta > FINALProteinDB.fasta
+```
 
 ##### Run GALBA to perform gene annotation
 The command to run GALBA with the final protein set as evidence:
 ```
 galba.pl --threads 20 --genome=genome.soft.masked.fasta --prot_seq=FINALProteinDB.fasta
 ```
+
+- The `--threads` parameter refers to the number of threads to use. Set it accordingly to your machine.
+
 
 #### ToxCodAn-Genome
 In our case study, we aim to have a comprehensive and accurate annotation of venom genes. Then, we can take advantage of [ToxCodAn-Genome](https://github.com/pedronachtigall/ToxCodAn-Genome), which is a tool designed specifically to handle the issues related to venom gene annotation ([Nachtigall et al., 2024](https://doi.org/10.1093/gigascience/giad116)). ToxCodAn-Genome has its own [guide](https://github.com/pedronachtigall/ToxCodAn-Genome/tree/main/Guide) to annotate toxin genes, which can be used as a resource for your future projects. For now, we will keep it a bit simple due to time constraints.
@@ -327,7 +336,9 @@ wget https://raw.githubusercontent.com/pedronachtigall/ToxCodAn-Genome/main/Data
 toxcodan-genome.py -c 6 -g ../assembly/genome.fasta -d Viperidae_db.fasta
 ```
 
-- Note: ToxCodAn-Genome was designed to annotate toxin genes, but it can be applied to annotate analogous cases of functional gene categories presenting similar genomic features to those observed in toxin families. For example, chemosensory genes, opsin genes, olfactory receptor genes, major histocompatibility complex genes, fetuin metalloproteinase inhibitor genes, hox genes, and any other gene family expanded during evolution and adaptation of lineages can be annotated by this tool. You may just need to create specific databases for you case study.
+- The `-c` parameter refers to the number of threads to use. Set it accordingly to your machine.
+
+- *Note*: ToxCodAn-Genome was designed to annotate toxin genes, but it can be applied to annotate analogous cases of functional gene categories presenting similar genomic features to those observed in toxin families. For example, chemosensory genes, opsin genes, olfactory receptor genes, major histocompatibility complex genes, fetuin metalloproteinase inhibitor genes, hox genes, and any other gene family expanded during evolution and adaptation of lineages can be annotated by this tool. You may just need to create specific databases for you case study.
 
 
 ### Manual inspection of complex regions
