@@ -39,6 +39,12 @@ Note: most tools are open-source and freely available.
 <details>
 <summary>Expand "Installing tools" </summary>
 
+We can install each tool separately in the core system, but it is too much work and time consuming (mainly due to specific dependencies and versions that each tool needs). To help with this issue, there are some softwares developed to create and edit environments in your computer without altering your core system. The two main softwares (that are also open source) used for this purpose in bioinformatics are:
+
+- [Apptainer](https://apptainer.org/) (former Singularity) is a system to activate environments with necessary dependencies to run computational tools and app easily.
+
+- [Conda](https://docs.conda.io/projects/conda/en/latest/index.html) is a software that allows to activate environments with an isolated workspace on your computer that contains a specific version of Python (or another language) and a distinct collection of software packages. 
+
 </details>
 <br>
 
