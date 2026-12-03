@@ -99,7 +99,7 @@ conda activate mapping_env
 conda deactivate
 ```
 - You can look for all tools and packages available at bioconda channel here: [https://anaconda.org/channels/bioconda](https://anaconda.org/channels/bioconda).
-
+- *Tip*: if you want to make your life a bit easier, you can take advantage of [Mamba](https://mamba.readthedocs.io/en/latest/index.html), which is a package that solve the best environment for all tools being installed in that specific environment (i.e., set the best versions for each dependencies needed by each tool). Just install it in your conda base (`conda install mamba`) and create environments using it: `mamba create -n my_env -c bioconda tool`.
 
 </details>
 <br>
