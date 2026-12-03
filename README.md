@@ -398,6 +398,28 @@ galba.pl --threads 20 --genome=genome.soft.masked.fasta --prot_seq=FINALProteinD
 
 - The `--threads` parameter refers to the number of threads to use. Set it accordingly to your machine.
 
+### Quality control
+After we have performed the genome annotation we need to know how it went. One commonly used tool for this is BUSCO (Benchmarking Universal Single-Copy Orthologs). BUSCO tells us the recovery of expected single-copy orthologs from well curated database, which can be found for different taxonomic classes, such as metazoa, molluscs, or sauropsidia. Typically we want to have as high a busco-score as possible, but since we are working on a small subset of the genome, we will not achieve this.
+
+```
+busco -i proteins.fa -m proteins -l sauropsida_odb10 -o busco_annotation
+```
+
+Another useful strategy is to calculate basic gene statistics, such as the gene number, length, exons per gene, etc. One tool that can do this is AGAT
+
+```
+agat_sp_statistics.pl --gff galba.gff -o stats.txt
+```
+
+### Functional annotation
+Functional annotation is the process of assigning biological meaning (e.g., molecular functions, metabolic pathways, and cellular roles) to predicted genes or protein sequences. InterProScan and eggNOG-mapper are two of the most widely used bioinformatics tools for this task, using complementary strategies to predict the functional roles of a protein. eggNOG-mapper is orthology-based, it compares the query sequences against precomputed orthologous groups and phylogenies in the eggNOG database. By identifying true evolutionary orthologs (and filtering out paralogs that may have diverged in function), it transfers rich functional labels—including Gene Ontology (GO) terms, KEGG pathways, COG categories, and predicted gene names to the analyzed sequences. InterProScan is domain & signature-based, it scans protein sequences against predictive models (signatures, motifs, and conserved domains) aggregated from over a dozen member databases (i.e., Pfam, SUPERFAMILY, and PROSITE) within InterPro. Instead of relying on whole-protein evolutionary history, it infers function based on specific structural or functional building blocks present in the sequence.
+
+Both tools need large databases and they are not simple to set-up. Both has web-servers available that we can take use for the Workshop to avoid too much pain.
+
+- EggNOG-mapper has a web-server to a painless run: [https://eggnog-mapper.cgmlab.org/](https://eggnog-mapper.cgmlab.org/)
+
+- Interproscan alo has a web-server, but it is too slow and it allows up to 100 sequences at a time: [https://www.ebi.ac.uk/interpro/search/sequence/](https://www.ebi.ac.uk/interpro/search/sequence/)
+
 
 #### ToxCodAn-Genome
 In our case study, we aim to have a comprehensive and accurate annotation of venom genes. Then, we can take advantage of [ToxCodAn-Genome](https://github.com/pedronachtigall/ToxCodAn-Genome), which is a tool designed specifically to handle the issues related to venom gene annotation ([Nachtigall et al., 2024](https://doi.org/10.1093/gigascience/giad116)). ToxCodAn-Genome has its own [guide](https://github.com/pedronachtigall/ToxCodAn-Genome/tree/main/Guide) to annotate toxin genes, which can be used as a resource for your future projects. For now, we will keep it a bit simple due to time constraints.
@@ -416,16 +438,6 @@ toxcodan-genome.py -c 6 -g ../assembly/genome.fasta -d Viperidae_db.fasta
 - The `-c` parameter refers to the number of threads to use. Set it accordingly to your machine.
 
 - *Note*: ToxCodAn-Genome was designed to annotate toxin genes, but it can be applied to annotate analogous cases of functional gene categories presenting similar genomic features to those observed in toxin families. For example, chemosensory genes, opsin genes, olfactory receptor genes, major histocompatibility complex genes, fetuin metalloproteinase inhibitor genes, hox genes, and any other gene family expanded during evolution and adaptation of lineages can be annotated by this tool. You may just need to create specific databases for you case study.
-
-### Functional annotation
-Functional annotation is the process of assigning biological meaning (e.g., molecular functions, metabolic pathways, and cellular roles) to predicted genes or protein sequences. InterProScan and eggNOG-mapper are two of the most widely used bioinformatics tools for this task, using complementary strategies to predict the functional roles of a protein. eggNOG-mapper is orthology-based, it compares the query sequences against precomputed orthologous groups and phylogenies in the eggNOG database. By identifying true evolutionary orthologs (and filtering out paralogs that may have diverged in function), it transfers rich functional labels—including Gene Ontology (GO) terms, KEGG pathways, COG categories, and predicted gene names to the analyzed sequences. InterProScan is domain & signature-based, it scans protein sequences against predictive models (signatures, motifs, and conserved domains) aggregated from over a dozen member databases (i.e., Pfam, SUPERFAMILY, and PROSITE) within InterPro. Instead of relying on whole-protein evolutionary history, it infers function based on specific structural or functional building blocks present in the sequence.
-
-Both tools need large databases and they are not simple to set-up. Both has web-servers available that we can take use for the Workshop to avoid too much pain.
-
-- EggNOG-mapper has a web-server to a painless run: [https://eggnog-mapper.cgmlab.org/](https://eggnog-mapper.cgmlab.org/)
-
-- Interproscan alo has a web-server, but it is too slow and it allows up to 100 sequences at a time: [https://www.ebi.ac.uk/interpro/search/sequence/](https://www.ebi.ac.uk/interpro/search/sequence/)
-
 
 ### Manual inspection of genomic complex regions
 As mentioned before, gene annotation tools can accurately annotate most genes, mainly genes that are single loci (i.e., genes that contains only one copy in the genome). For genes that are highly duplicated and comprising a tandem array (i.e., two or more copies of the same gene located side by side), these tools often fail due to features comprising these genomic regions. In this sense, we need to manually inspect such genomic regions to ensure a comprehensive and error-free gene annotation.
