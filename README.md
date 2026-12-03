@@ -412,8 +412,14 @@ toxcodan-genome.py -c 6 -g ../assembly/genome.fasta -d Viperidae_db.fasta
 - *Note*: ToxCodAn-Genome was designed to annotate toxin genes, but it can be applied to annotate analogous cases of functional gene categories presenting similar genomic features to those observed in toxin families. For example, chemosensory genes, opsin genes, olfactory receptor genes, major histocompatibility complex genes, fetuin metalloproteinase inhibitor genes, hox genes, and any other gene family expanded during evolution and adaptation of lineages can be annotated by this tool. You may just need to create specific databases for you case study.
 
 ### Functional annotation
+Functional annotation is the process of assigning biological meaning (e.g., molecular functions, metabolic pathways, and cellular roles) to predicted genes or protein sequences. InterProScan and eggNOG-mapper are two of the most widely used bioinformatics tools for this task, using complementary strategies to predict the functional roles of a protein.
 
-Add here the functional annotation steps, InterProScan and EggNogMapper
+Both tools need large databases and they are not simple to set-up. Both has web-servers available that we can take use for the Workshop to avoid too much pain.
+
+- EggNOG-mapper has a web-server to a painless run: [https://eggnog-mapper.cgmlab.org/](https://eggnog-mapper.cgmlab.org/)
+
+- Interproscan alo has a web-server, but it is too slow and it allows up to 100 sequences at a time: [https://www.ebi.ac.uk/interpro/search/sequence/](https://www.ebi.ac.uk/interpro/search/sequence/)
+
 
 ### Manual inspection of genomic complex regions
 As mentioned before, gene annotation tools can accurately annotate most genes, mainly genes that are single loci (i.e., genes that contains only one copy in the genome). For genes that are highly duplicated and comprising a tandem array (i.e., two or more copies of the same gene located side by side), these tools often fail due to features comprising these genomic regions. In this sense, we need to manually inspect such genomic regions to ensure a comprehensive and error-free gene annotation.
