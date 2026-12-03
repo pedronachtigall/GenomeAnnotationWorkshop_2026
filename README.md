@@ -437,16 +437,20 @@ Our target species is a viper and we will use the Viperidae database avialable. 
 <summary>Expand "Installing ToxCodAn-Genome" Section</summary>
 
 ```
+# install the conda environment
 conda create -n ToxcodanGenome -c bioconda python biopython pandas blast exonerate miniprot gffread hisat2 samtools stringtie trinity spades
-Git clone the ToxCodAn-Genome repository and add the bin to your PATH:
+# git clone the ToxCodAn-Genome repository
 git clone https://github.com/pedronachtigall/ToxCodAn-Genome.git
-echo "export PATH=$PATH:$PWD/ToxCodAn-Genome/bin/" >> ~/.bashrc
-Replace ~/.bashrc to ~/.bash_profile if needed.
-It may be needed to apply "execution permission" to all bin executables in "ToxCodAn-Genome/bin/":
+
+# add the bin to your PATH - use the proper one for linux or MacOS
+#echo "export PATH=$PATH:$PWD/ToxCodAn-Genome/bin/" >> ~/.bashrc.   # if Linux
+#echo "export PATH=$PATH:$PWD/ToxCodAn-Genome/bin/" >> ~/.zshrc.  # if MacOS
+
+# apply "execution permission" to all bin executables in "ToxCodAn-Genome/bin/"
 chmod +x ToxCodAn-Genome/bin/*
-Then, run ToxCodAn-Genome as described in the "Usage" section.
-To activate the environment to run ToxCodAn-Genome just use the command: conda activate ToxcodanGenome
-To deactivate the environment just use the command: conda deactivate
+
+# activate the environment to run ToxCodAn-Genome
+conda activate ToxcodanGenome
 ```
 
 </details>
