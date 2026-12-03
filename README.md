@@ -411,6 +411,11 @@ Another useful strategy is to calculate basic gene statistics, such as the gene 
 agat_sp_statistics.pl --gff galba.gff -o stats.txt
 ```
 
+### Visualization
+It can be highly valuable to visually inspect the different annotations we have obtained and the data that underlie it. This can be done with a genome browser such as IGV. It can be downloaded [here](https://igv.org/doc/desktop/#DownloadPage/).
+
+When you have it installed, load the genome, protein annotations, and mapped RNA-seq data (bam files) and see how these compare
+
 ### Functional annotation
 Functional annotation is the process of assigning biological meaning (e.g., molecular functions, metabolic pathways, and cellular roles) to predicted genes or protein sequences. InterProScan and eggNOG-mapper are two of the most widely used bioinformatics tools for this task, using complementary strategies to predict the functional roles of a protein. eggNOG-mapper is orthology-based, it compares the query sequences against precomputed orthologous groups and phylogenies in the eggNOG database. By identifying true evolutionary orthologs (and filtering out paralogs that may have diverged in function), it transfers rich functional labels—including Gene Ontology (GO) terms, KEGG pathways, COG categories, and predicted gene names to the analyzed sequences. InterProScan is domain & signature-based, it scans protein sequences against predictive models (signatures, motifs, and conserved domains) aggregated from over a dozen member databases (i.e., Pfam, SUPERFAMILY, and PROSITE) within InterPro. Instead of relying on whole-protein evolutionary history, it infers function based on specific structural or functional building blocks present in the sequence.
 
