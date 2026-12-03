@@ -39,11 +39,44 @@ Note: most tools are open-source and freely available.
 <details>
 <summary>Expand "Installing tools" </summary>
 
-We can install each tool separately in the core system, but it is too much work and time consuming (mainly due to specific dependencies and versions that each tool needs). To help with this issue, there are some softwares developed to create and edit environments in your computer without altering your core system. The two main softwares (that are also open source) used for this purpose in bioinformatics are:
+Installing a software is usually the most boring and time consuming step of any bioinformatics analysis. But we need to do it.
 
-- [Apptainer](https://apptainer.org/) (former Singularity) is a system to activate environments with necessary dependencies to run computational tools and app easily.
+We can install each tool separately in the core system, but it can be too much work and time consuming (mainly due to specific dependencies and versions that each tool needs). To help with this issue, there are some softwares developed to make our life easier by creating and editing environments in your computer without altering your core system. The two main softwares (that are also open source) used for this purpose in bioinformatics are:
+
+- [Apptainer](https://apptainer.org/) (former Singularity) is a system to activate environments with necessary dependencies to easily run computational tools and applications without the need to install them.
 
 - [Conda](https://docs.conda.io/projects/conda/en/latest/index.html) is a software that allows to activate environments with an isolated workspace on your computer that contains a specific version of Python (or another language) and a distinct collection of software packages. 
+
+Conda is designed for UNIX OS, such as Linux and MacOS, while Apptainer/Singularity is designed for Linux distributions only.
+
+We will use Conda in this Workshop because it fits to both Linux and MacOS. However, feel free to give Apptainer/Singularity a try. There is several containers developed by bioinformaticians worldwide, which comprise most tools.
+
+**Conda Installation**
+To install Conda, we can follow its [guideline](https://docs.conda.io/projects/conda/en/latest/user-guide/install/index.html) for the Miniconda package, or just do as follow:
+```
+###################
+# For Linux users #
+###################
+wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh
+bash Miniconda3-latest-Linux-x86_64.sh
+
+
+###################
+# For MacOS users #
+###################
+wget https://repo.anaconda.com/miniconda/Miniconda3-latest-MacOSX-x86_64.sh
+bash Miniconda3-latest-MacOSX-x86_64.sh -b -p $HOME/miniconda
+```
+- It will take a while.
+
+After Conda installation, it may be good to add all conda channels properly in the following order:
+```
+conda config --add channels defaults
+conda config --add channels bioconda
+conda config --add channels conda-forge
+```
+
+
 
 </details>
 <br>
