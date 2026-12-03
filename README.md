@@ -273,7 +273,18 @@ A complete pipeline with commands and scripts used to perform the repeat annotat
 
 #### *ab initio*
 
-Using Tiberius or Helixer
+Currently, the most used tools for *ab initio* gene prediction are [Tiberius](https://github.com/Gaius-Augustus/Tiberius) and [Helixer](https://github.com/usadellab/Helixer). Both are deep learning-based methods for *ab initio* eukaryotic gene structure prediction.
+
+Both tools have available web-servers that allow us to easily perform gene prediction for small jobs (up to 500Mb genome size in Tiberius and up to 1Gb genome size in Helixer). Let's take advantage of this feature for the Workshop.
+
+- Tiberius web-server: [https://bioinf.uni-greifswald.de/tiberius/](https://bioinf.uni-greifswald.de/tiberius/).
+    - set it to use the `Vertebrates` clade model
+
+- Helixer webserver: [https://www.plabipd.de/helixer_main.html](https://www.plabipd.de/helixer_main.html)
+    - set it to use the `Vertebrate` lineage-specific mode
+
+
+
 
 #### evidence-based
 There are tools designed to perform gene annotation using evidences, such as proteins and transcriptomic data. Here, we will use [GALBA](https://github.com/Gaius-Augustus/GALBA), which is a pipeline for fully automated prediction of protein coding gene structures with AUGUSTUS in novel eukaryotic genomes for the scenario where high quality proteins from one or several closely related species are available.
@@ -396,6 +407,9 @@ toxcodan-genome.py -c 6 -g ../assembly/genome.fasta -d Viperidae_db.fasta
 
 - *Note*: ToxCodAn-Genome was designed to annotate toxin genes, but it can be applied to annotate analogous cases of functional gene categories presenting similar genomic features to those observed in toxin families. For example, chemosensory genes, opsin genes, olfactory receptor genes, major histocompatibility complex genes, fetuin metalloproteinase inhibitor genes, hox genes, and any other gene family expanded during evolution and adaptation of lineages can be annotated by this tool. You may just need to create specific databases for you case study.
 
+### Functional annotation
+
+Add here the functional annotation steps, InterProScan and EggNogMapper
 
 ### Manual inspection of genomic complex regions
 As mentioned before, gene annotation tools can accurately annotate most genes, mainly genes that are single loci (i.e., genes that contains only one copy in the genome). For genes that are highly duplicated and comprising a tandem array (i.e., two or more copies of the same gene located side by side), these tools often fail due to features comprising these genomic regions. In this sense, we need to manually inspect such genomic regions to ensure a comprehensive and error-free gene annotation.
