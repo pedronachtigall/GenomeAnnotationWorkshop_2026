@@ -76,6 +76,29 @@ conda config --add channels bioconda
 conda config --add channels conda-forge
 ```
 
+Most bioinformatic tools are included in the `bioconda` channel, so we will set it most of the times to create environments as follow:
+```
+conda create -n new_env -c bioconda tool
+```
+- After creating the environment, you just need to activate it for running the tool: `conda activate new_env`
+- Environments can be easily activated (`conda activate env`) and deactivated (`conda deactivate`).
+- You don't need to deactivate an active environment to change for another environment.
+
+For instance, we want to create an environment with `hisat2` and `samtools` for mapping RNA-seq reads. We can simply do the command below:
+```
+# create the env
+    # -y accept the resolved environment to be created
+conda create -y -n mapping_env -c bioconda hisat2 samtools
+
+# activate the environment
+conda activate mapping_env
+
+# run the commands for mapping reads, etc
+
+# deactivate environment, if needed
+conda deactivate
+```
+- You can look for all tools and packages available at bioconda channel here: [https://anaconda.org/channels/bioconda](https://anaconda.org/channels/bioconda).
 
 
 </details>
@@ -374,7 +397,7 @@ toxcodan-genome.py -c 6 -g ../assembly/genome.fasta -d Viperidae_db.fasta
 - *Note*: ToxCodAn-Genome was designed to annotate toxin genes, but it can be applied to annotate analogous cases of functional gene categories presenting similar genomic features to those observed in toxin families. For example, chemosensory genes, opsin genes, olfactory receptor genes, major histocompatibility complex genes, fetuin metalloproteinase inhibitor genes, hox genes, and any other gene family expanded during evolution and adaptation of lineages can be annotated by this tool. You may just need to create specific databases for you case study.
 
 
-### Manual inspection of complex regions
+### Manual inspection of genomic complex regions
 As mentioned before, gene annotation tools can accurately annotate most genes, mainly genes that are single loci (i.e., genes that contains only one copy in the genome). For genes that are highly duplicated and comprising a tandem array (i.e., two or more copies of the same gene located side by side), these tools often fail due to features comprising these genomic regions. In this sense, we need to manually inspect such genomic regions to ensure a comprehensive and error-free gene annotation.
 
 
