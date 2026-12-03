@@ -433,7 +433,26 @@ In our case study, we aim to have a comprehensive and accurate annotation of ven
 
 Our target species is a viper and we will use the Viperidae database avialable. For this tutorial, we will use only this database as a source for annotation of toxin genes, but ToxCodAn-Genome has a parameter to include a species- or target-specific database (created by the user) or transcriptomic data from the venom tissue (parameter ```-C```). For instance, we can assemble the transcripts using the venom gland RNA-seq and perform prediction of toxin CDSs using a tool designed specifically to analyze snake venom gland transcriptomics, [ToxCodAn](https://github.com/pedronachtigall/ToxCodAn) ([Nachtigall et al. 2021](https://doi.org/10.1093/bib/bbab095)). See the "[Custom toxin database](https://github.com/pedronachtigall/ToxCodAn-Genome/tree/main/Guide#custom-toxin-database)" section in ToxCodAn-Genome's guide for better details.
 
-Commands for the current tutorial:
+<details>
+<summary>Expand "Installing ToxCodAn-Genome" Section</summary>
+
+```
+conda create -n ToxcodanGenome -c bioconda python biopython pandas blast exonerate miniprot gffread hisat2 samtools stringtie trinity spades
+Git clone the ToxCodAn-Genome repository and add the bin to your PATH:
+git clone https://github.com/pedronachtigall/ToxCodAn-Genome.git
+echo "export PATH=$PATH:$PWD/ToxCodAn-Genome/bin/" >> ~/.bashrc
+Replace ~/.bashrc to ~/.bash_profile if needed.
+It may be needed to apply "execution permission" to all bin executables in "ToxCodAn-Genome/bin/":
+chmod +x ToxCodAn-Genome/bin/*
+Then, run ToxCodAn-Genome as described in the "Usage" section.
+To activate the environment to run ToxCodAn-Genome just use the command: conda activate ToxcodanGenome
+To deactivate the environment just use the command: conda deactivate
+```
+
+</details>
+<br>
+
+Commands to run ToxCodAn-Genome:
 ```
 # download the Viperidae database
 wget https://raw.githubusercontent.com/pedronachtigall/ToxCodAn-Genome/main/Databases/Viperidae_db.fasta
