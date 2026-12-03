@@ -12,6 +12,12 @@ Welcome to the **Annotating genomes: the first step to gather biological meaning
 
 This workshop was part of the [5th Oslo Bioinformatics Workshop Week](https://www.mn.uio.no/bils/english/events/oslo-bioinfomatics-week/oslo-bioinformatics-workshop-week-2026/), which took place from December 7 to December 11, 2026 at *Livsvitenskapsbygningen* (LVB; *The Life Science Building*), University of Oslo. The workshops were open to the scientific community in Oslo and the surrounding area.
 
+## :suspect: Instructors
+
+**Pedro G. Nachtigall**
+
+**Thomas L. Koch**
+
 ## 🎯 Learning Objectives
 
 By the end of this course, you will be able to:
