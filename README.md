@@ -225,7 +225,7 @@ SAM (Sequence Alignment/Map) and BAM (Binary Alignment/Map) are the standard fil
 <br>
 
 ### Repeat annotation
-The repeat annotation identify repetitive DNA, such as transposons and simple repeats, that can inflate substantially the number of false positives in the gene annotation step because repetitive elements often mimic coding signals or attract misleading sequence alignments. To handle such issue, we can soft-mask the genome by indicating repetitive regions with lower case. It allow gene annotation tools to take into account repetitive sequences without losing real coding regions. Soft-masking a genome means to lower case letters that represent repetitive sequences (see the example below). To soft-mask a genome, we first need to identify the repetitive regions through a step known as repeat annotation.
+The repeat annotation identify repetitive DNA, such as transposons and simple repeats, that can inflate substantially the number of false positives in the gene annotation step because repetitive elements often mimic coding signals or attract misleading sequence alignments. To handle such issue, we can soft-mask the genome by indicating repetitive regions with lower case. It allow gene annotation tools to take into account repetitive sequences without losing real coding regions. Soft-masking a genome means to lower case letters that represent repetitive sequences (see the example below). Hard-masking a genome means to replace repetitive sequences with 'N' (see example below) - this is typically not recommended as it removes a lot of information. To soft-mask a genome, we first need to identify the repetitive regions through a step known as repeat annotation.
 
 ```
 # genome
@@ -233,6 +233,10 @@ ATCGATCGAAAAAAAAAAAAAAATCGATCGATCG
 
 # soft-masked genome
 ATCGATCGaaaaaaaaaaaaaaaTCGATCGATCG
+
+# hard-masked genome
+ATCGATCGNNNNNNNNNNNNNNNTCGATCGATCG
+
 ```
 
 The repeat annotation can be performed using [RepeatModeler2](https://github.com/Dfam-consortium/RepeatModeler), to generate a *de novo* species-specific library, and [RepeatMasker](https://github.com/Dfam-consortium/RepeatMasker), to perform the annotation. We can complement the species-specific TE library using a curated TE library of snakes previously published ([Castoe et al., 2013](https://doi.org/10.1073/pnas.1314475110)).
