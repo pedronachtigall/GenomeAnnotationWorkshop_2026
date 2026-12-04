@@ -254,7 +254,7 @@ This step can take a while. To make our life easier for the workshop, we have ma
 
 ```
 # run repeatmodeler
-BuildDatabase -name Bothrops_insularis -engine ncbi genomes.fasta
+BuildDatabase -name Bothrops_insularis -engine ncbi genome.fasta
 RepeatModeler -pa 20 -engine ncbi -database Bothrops_insularis
 
 # add a prefix
@@ -313,7 +313,7 @@ wget https://ftp.ensembl.org/pub/release-115/fasta/anolis_carolinensis/pep/Anoli
 wget https://ftp.ensembl.org/pub/release-115/fasta/pogona_vitticeps/pep/Pogona_vitticeps.pvi1.1.pep.all.fa.gz
 wget https://ftp.ensembl.org/pub/release-115/fasta/varanus_komodoensis/pep/Varanus_komodoensis.ASM479886v1.pep.all.fa.gz
 
-zcat *.fa.gz > snake_lizard.protein.fasta
+zcat *.fa.gz *.faa.gz > snake_lizard.protein.fasta
 ```
 
  - *Tip*: we can also use the protein sequences available at the BUSCO database for your target lineages, which consists in a set of orthologous conserved proteins detected at single loci in most genomes available for that specific lineage. For instance, our target species is a snake and BUSCO has a set of proteins available for squamates (which comprise lizards and snakes) and it can be used to complement the protein database used as evidence for the gene annotation. You can read more about the BUSCO tool and its databases [here](https://busco.ezlab.org/busco_userguide.html). 
@@ -357,13 +357,13 @@ samtools view -@ 20 -b -S -o ${SAMPLE}.bam ${SAMPLE}.sam
 rm ${SAMPLE}.sam
 samtools view -@ 20 -b -F 4 ${SAMPLE}.bam > ${SAMPLE}_mapped.bam
 rm ${SAMPLE}.bam
-samtools sort -@ 20 ${SAMPLE}_mapped.bam -o ${SAMPLE}_mapped.sorted.bam"
+samtools sort -@ 20 ${SAMPLE}_mapped.bam -o ${SAMPLE}_mapped.sorted.bam
 rm ${SAMPLE}_mapped.bam
 samtools index ${SAMPLE}_mapped.sorted.bam
 done
 
 # merge bam files from more than one RNA-seq dataset
-samtools merge -o merged.bam *.mapped.sorted.bam
+samtools merge -o merged.bam *_mapped.sorted.bam
 samtools index merged.bam
 
 # retrieve transcripts
@@ -393,7 +393,7 @@ cat CodAn_output/PEP_sequences.fasta snake_lizard.protein.fasta > FINALProteinDB
 ##### Run GALBA to perform gene annotation
 The command to run GALBA with the final protein set as evidence:
 ```
-galba.pl --threads 20 --genome=genome.soft.masked.fasta --prot_seq=FINALProteinDB.fasta
+galba.pl --threads 20 --genome=assembly/genome.soft.masked.fasta --prot_seq=FINALProteinDB.fasta
 ```
 
 - The `--threads` parameter refers to the number of threads to use. Set it accordingly to your machine.
@@ -402,13 +402,13 @@ galba.pl --threads 20 --genome=genome.soft.masked.fasta --prot_seq=FINALProteinD
 After we have performed the genome annotation we need to know how it went. One commonly used tool for this is BUSCO (Benchmarking Universal Single-Copy Orthologs). BUSCO tells us the recovery of expected single-copy orthologs from well curated database, which can be found for different taxonomic classes, such as metazoa, molluscs, or sauropsidia. Typically we want to have as high a busco-score as possible, but since we are working on a small subset of the genome, we will not achieve this.
 
 ```
-busco -i proteins.fa -m proteins -l sauropsida_odb10 -o busco_annotation
+busco -i GALBA/galba.aa -m proteins -l sauropsida_odb10 -o busco_annotation
 ```
 
 Another useful strategy is to calculate basic gene statistics, such as the gene number, length, exons per gene, etc. One tool that can do this is AGAT.
 
 ```
-agat_sp_statistics.pl --gff galba.gff -o stats.txt
+agat_sp_statistics.pl --gff GALBA/galba.gtf -o stats.txt
 ```
 
 ### Visualization
