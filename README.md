@@ -352,7 +352,7 @@ hisat2-build -p 20 ../assembly/genome.fasta GINDEX
 
 # map reads
 for SAMPLE in VG Kidney; do
-hisat2 -p 20 --rg-id ${SAMPLE} --rg SM:${SAMPLE} --summary-file ${SAMPLE}_hisat2_summary.txt -x GINDEX -1 ../rnaseq/${SAMPLE}_R1.fastq.gz -2 ../rnaseq/${SAMPLE}_R2.fastq.gz -S ${SAMPLE}.sam
+hisat2 --dta -p 20 --rg-id ${SAMPLE} --rg SM:${SAMPLE} --summary-file ${SAMPLE}_hisat2_summary.txt -x GINDEX -1 ../rnaseq/${SAMPLE}_R1.fastq.gz -2 ../rnaseq/${SAMPLE}_R2.fastq.gz -S ${SAMPLE}.sam
 samtools view -@ 20 -b -S -o ${SAMPLE}.bam ${SAMPLE}.sam
 rm ${SAMPLE}.sam
 samtools view -@ 20 -b -F 4 ${SAMPLE}.bam > ${SAMPLE}_mapped.bam
