@@ -398,14 +398,14 @@ galba.pl --threads 20 --genome=genome.soft.masked.fasta --prot_seq=FINALProteinD
 
 - The `--threads` parameter refers to the number of threads to use. Set it accordingly to your machine.
 
-### Quality control
+#### Quality control
 After we have performed the genome annotation we need to know how it went. One commonly used tool for this is BUSCO (Benchmarking Universal Single-Copy Orthologs). BUSCO tells us the recovery of expected single-copy orthologs from well curated database, which can be found for different taxonomic classes, such as metazoa, molluscs, or sauropsidia. Typically we want to have as high a busco-score as possible, but since we are working on a small subset of the genome, we will not achieve this.
 
 ```
 busco -i proteins.fa -m proteins -l sauropsida_odb10 -o busco_annotation
 ```
 
-Another useful strategy is to calculate basic gene statistics, such as the gene number, length, exons per gene, etc. One tool that can do this is AGAT
+Another useful strategy is to calculate basic gene statistics, such as the gene number, length, exons per gene, etc. One tool that can do this is AGAT.
 
 ```
 agat_sp_statistics.pl --gff galba.gff -o stats.txt
@@ -423,12 +423,13 @@ There are no best practices about functional annotation, but researchers often r
 
 Both tools need large databases and they are not simple to set-up. Both has web-servers available that we can take use for the Workshop to avoid too much pain.
 
-- EggNOG-mapper has a web-server to a painless run: [https://eggnog-mapper.cgmlab.org/](https://eggnog-mapper.cgmlab.org/)
+- EggNOG-mapper has a web-server to a painless run up to 100,000 sequences: [https://eggnog-mapper.cgmlab.org/](https://eggnog-mapper.cgmlab.org/)
 
-- Interproscan alo has a web-server, but it is too slow and it allows up to 100 sequences at a time: [https://www.ebi.ac.uk/interpro/search/sequence/](https://www.ebi.ac.uk/interpro/search/sequence/)
+- InterProScan alo has a web-server, but it is too slow and it allows up to 100 sequences at a time: [https://www.ebi.ac.uk/interpro/search/sequence/](https://www.ebi.ac.uk/interpro/search/sequence/)
 
+For the purpose of this workshop, we will just run EggNOG-mapper. But we recommend you to give InterProScan a try later on as well.
 
-#### ToxCodAn-Genome
+### ToxCodAn-Genome
 In our case study, we aim to have a comprehensive and accurate annotation of venom genes. Then, we can take advantage of [ToxCodAn-Genome](https://github.com/pedronachtigall/ToxCodAn-Genome), which is a tool designed specifically to handle the issues related to venom gene annotation ([Nachtigall et al., 2024](https://doi.org/10.1093/gigascience/giad116)). ToxCodAn-Genome has its own [guide](https://github.com/pedronachtigall/ToxCodAn-Genome/tree/main/Guide) to annotate toxin genes, which can be used as a resource for your future projects. For now, we will keep it a bit simple due to time constraints.
 
 Our target species is a viper and we will use the Viperidae database avialable. For this tutorial, we will use only this database as a source for annotation of toxin genes, but ToxCodAn-Genome has a parameter to include a species- or target-specific database (created by the user) or transcriptomic data from the venom tissue (parameter ```-C```). For instance, we can assemble the transcripts using the venom gland RNA-seq and perform prediction of toxin CDSs using a tool designed specifically to analyze snake venom gland transcriptomics, [ToxCodAn](https://github.com/pedronachtigall/ToxCodAn) ([Nachtigall et al. 2021](https://doi.org/10.1093/bib/bbab095)). See the "[Custom toxin database](https://github.com/pedronachtigall/ToxCodAn-Genome/tree/main/Guide#custom-toxin-database)" section in ToxCodAn-Genome's guide for better details.
