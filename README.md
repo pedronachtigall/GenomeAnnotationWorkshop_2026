@@ -107,6 +107,11 @@ conda deactivate
 - You can look for all tools and packages available at bioconda channel here: [https://anaconda.org/channels/bioconda](https://anaconda.org/channels/bioconda).
 - *Tip*: if you want to make your life a bit easier, you can take advantage of [Mamba](https://mamba.readthedocs.io/en/latest/index.html), which is a package that solve the best environment for all tools being installed in that specific environment (i.e., set the best versions for each dependencies needed by each tool). Just install it in your conda base (`conda install mamba`) and create environments using it: `mamba create -n my_env -c bioconda tool`.
 
+
+**IGV**
+
+Download and install IGV to visualize annotations and read coverage by following the instructions in this link: [https://igv.org/doc/desktop/#DownloadPage/](https://igv.org/doc/desktop/#DownloadPage/)
+
 </details>
 <br>
 
@@ -414,7 +419,7 @@ agat_sp_statistics.pl --gff GALBA/galba.gtf -o stats.txt
 ### Visualization
 It can be highly valuable to visually inspect the different annotations we have obtained and the data that underlie it. This can be done with a genome browser such as IGV. It can be downloaded [here](https://igv.org/doc/desktop/#DownloadPage/).
 
-When you have it installed, load the genome, protein annotations, and mapped RNA-seq data (bam files) and see how these compare
+When you have it installed, load the genome, protein annotations, and mapped RNA-seq data (bam files) and see how these compare.
 
 ### Functional annotation
 Functional annotation is the process of assigning biological meaning (e.g., molecular functions, metabolic pathways, and cellular roles) to predicted genes or protein sequences. InterProScan and eggNOG-mapper are two of the most widely used bioinformatics tools for this task, using complementary strategies to predict the functional roles of a protein. eggNOG-mapper is orthology-based, it compares the query sequences against precomputed orthologous groups and phylogenies in the eggNOG database. By identifying true evolutionary orthologs (and filtering out paralogs that may have diverged in function), it transfers rich functional labels—including Gene Ontology (GO) terms, KEGG pathways, COG categories, and predicted gene names to the analyzed sequences. InterProScan is domain & signature-based, it scans protein sequences against predictive models (signatures, motifs, and conserved domains) aggregated from over a dozen member databases (i.e., Pfam, SUPERFAMILY, and PROSITE) within InterPro. Instead of relying on whole-protein evolutionary history, it infers function based on specific structural or functional building blocks present in the sequence.
