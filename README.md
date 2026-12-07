@@ -309,6 +309,23 @@ Both tools have available web-servers that allow us to easily perform gene predi
 - Helixer webserver: [https://www.plabipd.de/helixer_main.html](https://www.plabipd.de/helixer_main.html)
     - set it to use the `Vertebrate` lineage-specific mode
 
+<details>
+<summary>Expand "Quick inspection of ab initio annotations" </summary>
+
+How many genes were predicted by each tool?
+```
+grep -c -w "gene" tiberius.gtf
+grep -c -w "gene" Bothrops_insularis_run1_helixer.gff3
+```
+
+How many transcripts?
+```
+
+```
+
+</details>
+<br>
+
 
 #### evidence-based
 There are tools designed to perform gene annotation using evidences, such as proteins and transcriptomic data. Here, we will use [GALBA](https://github.com/Gaius-Augustus/GALBA), which is a pipeline for fully automated prediction of protein coding gene structures with AUGUSTUS in novel eukaryotic genomes for the scenario where high quality proteins from one or several closely related species are available.
