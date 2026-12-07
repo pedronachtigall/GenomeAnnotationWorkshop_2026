@@ -606,7 +606,7 @@ grep -c "SVMP" ToxCodAnGenome_output/toxin_annotation_pep.fasta
 ### Manual inspection of genomic complex regions
 As mentioned before, gene annotation tools can accurately annotate most genes, mainly genes that are single loci (i.e., genes that contains only one copy in the genome). For genes that are highly duplicated and comprising a tandem array (i.e., two or more copies of the same gene located side by side), these tools often fail due to features comprising these genomic regions. In this sense, we need to manually inspect such genomic regions to ensure a comprehensive and error-free gene annotation.
 
-We will inspect the venom genes of *Bothrops insularis* to learn how to review complex genomic regions. We will look specifically into the regions of SVMP (`Binsu_mi-4:`) and PLA2 ().
+We will inspect the venom genes of *Bothrops insularis* to learn how to review complex genomic regions. We will look specifically into the regions of SVMP (`Binsu_mi-1:5445735-6936725`) and PLA2 (`Binsu_mi-4:18015256-18026210`).
 
 In addition to what has been used for annotation, we can also perform protein alignment of known venom proteins to help on the review process. We will use [miniprot](https://github.com/lh3/miniprot) for the protein alignment in the genome. The protein set we will use are derived from the golden lancehead genome, but it is just to be practical for the Workshop.
 ```
