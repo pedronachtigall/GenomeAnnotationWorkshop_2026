@@ -592,18 +592,14 @@ As mentioned before, gene annotation tools can accurately annotate most genes, m
 
 
 
-<!---
 
+## Closing remarks
+Thanks you for reaching to the end of this Workshop! We hope you had learned novel skills that will help you move forward with your own projects.
 
-EVERYTHING IN THE COMMENT IS BEING HERE FOR FURTHER USE AND NEED ADJUSTMENTS
+We’ve gone from raw assembly files to deciphering the biological stories hidden inside the genomic sequences. Whether you were running your first command-line pipeline or refining complex structural and functional predictions, your dedication to work on the details (remind that "the devil is in the details") is what makes downstream genomics possible.
 
+Remember that annotation is an iterative process, in which tools evolve, databases grow, and there is always more to uncover.
 
-<details>
-<summary>Expand "Transcriptome Assembly" Section</summary>
+For further questions, discussions, feedback, and any help. Please, be in touch!
 
-</details>
-<br>
-
-
--->
-
+Happy analysis!
