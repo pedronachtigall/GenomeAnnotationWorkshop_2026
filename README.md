@@ -310,8 +310,6 @@ Both tools have available web-servers that allow us to easily perform gene predi
     - set it to use the `Vertebrate` lineage-specific mode
 
 
-
-
 #### evidence-based
 There are tools designed to perform gene annotation using evidences, such as proteins and transcriptomic data. Here, we will use [GALBA](https://github.com/Gaius-Augustus/GALBA), which is a pipeline for fully automated prediction of protein coding gene structures with AUGUSTUS in novel eukaryotic genomes for the scenario where high quality proteins from one or several closely related species are available.
 
@@ -388,6 +386,20 @@ gffread -w transcripts.fasta -g ../assembly/genome.soft.masked.fasta transcripts
 ```
 
 - The `-p` and `-@` parameters refer to the number of threads to use. Set it accordingly to your machine.
+
+<details>
+<summary>Expand "Extra tips to check assembled reads" </summary>
+
+To check the number and percentage of mapped reads, you can inspect the summary output by hisat2.
+
+```
+less VG_hisat2_summary.txt
+less Kidney_hisat2_summary.txt
+```
+- What was the mapping rate? How many reads have aligned to the genome?
+
+</details>
+<br>
 
 We can predict CDSs from transcript o design a species-specific protein set to be used as evidence in GALBA. To do this, we will use [CodAn](https://github.com/pedronachtigall/CodAn) ([Nachtigall et al., 2020](https://doi.org/10.1093/bib/bbaa045)) with the vertebrate model designed to identify full-length CDSs. CodAn is a tool designed to predict CDSs with high accuracy of transcripts from Eukaryote species using pre-trained models.
 ```
