@@ -380,7 +380,7 @@ fastp --compression 4 -i SRR32358148_R1.fastq.gz -I SRR32358148_R2.fastq.gz -o K
 <summary>Expand "Install tools to map RNA-seq reads and retrieve transcripts" </summary>
 
 ```
-conda create -n mapping_rnaseq hisat2 samtools stringtie gffread
+conda create -n mapping_rnaseq hisat2 samtools stringtie gffread subread
 conda activate mapping_rnaseq
 ```
 </details>
@@ -433,6 +433,22 @@ grep -c ">" transcripts.fasta
 - How many transcripts were assembled?
 
 Remember, these transcripts were assembled based on the merge mapped reads of VG and Kidney samples. So, this set contain transcripts expressed in both tissues. Will it change if we assemble transcripts using data from one tissue only? Why not give it a try to check how it goes?
+
+</details>
+<br>
+
+The RNA-seq data can also be used to retrieve counts for each annotated gene. Ok, we are still in the annotation process. But it may be useful later on. You can give it a try now, with the reference annotation, or later on.
+
+<details>
+<summary>Expand "Estimating expression level" </summary>
+
+```
+# retrieve raw counts
+featureCounts -T 20 -t CDS -g gene_id -a ../annotation_reference/gene_annotation.gtf -o RNAseq_counts.txt VG_mapped.sorted.bam Kidney_mapped.sorted.bam
+
+# explore this file to check the differences of counts for genes between both datasets
+less RNAseq_counts.txt
+```
 
 </details>
 <br>
@@ -588,6 +604,11 @@ grep -c "SVMP" ToxCodAnGenome_output/toxin_annotation_pep.fasta
 
 ### Manual inspection of genomic complex regions
 As mentioned before, gene annotation tools can accurately annotate most genes, mainly genes that are single loci (i.e., genes that contains only one copy in the genome). For genes that are highly duplicated and comprising a tandem array (i.e., two or more copies of the same gene located side by side), these tools often fail due to features comprising these genomic regions. In this sense, we need to manually inspect such genomic regions to ensure a comprehensive and error-free gene annotation.
+
+
+
+
+
 
 
 
