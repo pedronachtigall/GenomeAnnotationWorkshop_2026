@@ -538,6 +538,19 @@ toxcodan-genome.py -c 6 -g ../assembly/genome.fasta -d Viperidae_db.fasta
 
 - *Note*: ToxCodAn-Genome was designed to annotate toxin genes, but it can be applied to annotate analogous cases of functional gene categories presenting similar genomic features to those observed in toxin families. For example, chemosensory genes, opsin genes, olfactory receptor genes, major histocompatibility complex genes, fetuin metalloproteinase inhibitor genes, hox genes, and any other gene family expanded during evolution and adaptation of lineages can be annotated by this tool. You may just need to create specific databases for you case study.
 
+ToxCodAn-Genome output:
+```text
+ToxCodAnGenome_output/
+├── annotation_removed.txt            # annotated venom proteins removed because seems wrong annotation, but can be inspected
+├── annotation_warning.txt            # annotated venom proteins that need further inspection
+├── matched_GTFs/                     #files used during processing of ToxCodAn-Genome that can be inspected, if needed
+│   └── several files in GTF format
+├── matched_regions.gtf               # annotation file with venom proteins from database matching to the genome
+├── toxin_annotation.gtf              # the annotated venom proteins
+├── toxin_annotation_cds.fasta        # the CDS of annotated venom proteins
+└── toxin_annotation_pep.fasta        # the peptide sequences of annotated venom proteins
+```
+
 <details>
 <summary>Expand "Inspecting ToxCodAn-Genome output" </summary>
 
