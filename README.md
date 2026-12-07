@@ -654,6 +654,7 @@ For each candidate locus, weigh the evidence in the following order of confidenc
    agat_sp_statistics.pl --gff curated_annotations.gff3 -o stats.txt
    ```
 
+There is a guide available to annotate and manually inspect venom genes as part of ToxCodAn-Genome tool here: [https://github.com/pedronachtigall/ToxCodAn-Genome/tree/main/Guide](https://github.com/pedronachtigall/ToxCodAn-Genome/tree/main/Guide). It was developed to resolve venom gene annotation, but it may fit to any complex genomic region and it will certainly help you and your peers on any genome annotation task. We recommend you to use it in your future research.
 
 ## Closing remarks
 Thanks you for reaching to the end of this Workshop! We hope you had learned novel skills that will help you move forward with your own projects.
@@ -664,4 +665,4 @@ Remember that annotation is an iterative process, in which tools evolve, databas
 
 For further questions, discussions, feedback, and any help. Please, be in touch!
 
-Happy analysis!
+Happy analysis! 🍻
