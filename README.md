@@ -539,11 +539,19 @@ toxcodan-genome.py -c 6 -g ../assembly/genome.fasta -d Viperidae_db.fasta
 - *Note*: ToxCodAn-Genome was designed to annotate toxin genes, but it can be applied to annotate analogous cases of functional gene categories presenting similar genomic features to those observed in toxin families. For example, chemosensory genes, opsin genes, olfactory receptor genes, major histocompatibility complex genes, fetuin metalloproteinase inhibitor genes, hox genes, and any other gene family expanded during evolution and adaptation of lineages can be annotated by this tool. You may just need to create specific databases for you case study.
 
 <details>
-<summary>Expand "How many venom proteins were identified using ToxCodAn-Genome?" </summary>
+<summary>Expand "Inspecting ToxCodAn-Genome output" </summary>
 
+How many venom proteins were identified using ToxCodAn-Genome?
 ```
 grep -c ">" ToxCodAnGenome_output/toxin_annotation_pep.fasta
 ```
+
+How many PLA2 and SVMPs?
+```
+grep -c "PLA2" ToxCodAnGenome_output/toxin_annotation_pep.fasta
+grep -c "SVMP" ToxCodAnGenome_output/toxin_annotation_pep.fasta
+```
+ - Which venom family has more genes?
 
 </details>
 <br>
