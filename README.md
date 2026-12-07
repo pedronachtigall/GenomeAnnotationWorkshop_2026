@@ -139,6 +139,7 @@ GenomeAnnotationWorkshop_2026/
     |   ├── Kidney_R1.fastq.gz
     |   └── Kidney_R2.fastq.gz
     └── proteins/               # Reference protein database (.fasta)
+        ├── venom_protein.fasta
         └── protein.fasta
 ```
  - The data is based on real sources and it was subset for teaching reasons. Remember that it is not completed. 
