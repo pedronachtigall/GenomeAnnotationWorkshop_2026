@@ -359,6 +359,16 @@ fastp --compression 4 -i SRR32358148_R1.fastq.gz -I SRR32358148_R2.fastq.gz -o K
 </details>
 <br>
 
+<details>
+<summary>Expand "Install tools to map RNA-seq reads and retrieve transcripts" </summary>
+
+```
+conda create -n mapping_rnaseq hisat2 samtools stringtie gffread
+conda activate mapping_rnaseq
+```
+</details>
+<br>
+
 The commands to index the genome, map RNA-seq reads, and retrieve transcripts:
 ```
 # index the genome
@@ -409,6 +419,17 @@ grep -c ">" transcripts.fasta
 <br>
 
 We can predict CDSs from transcript o design a species-specific protein set to be used as evidence in GALBA. To do this, we will use [CodAn](https://github.com/pedronachtigall/CodAn) ([Nachtigall et al., 2020](https://doi.org/10.1093/bib/bbaa045)) with the vertebrate model designed to identify full-length CDSs. CodAn is a tool designed to predict CDSs with high accuracy of transcripts from Eukaryote species using pre-trained models.
+
+<details>
+<summary>Expand "Install CodAn" </summary>
+
+```
+conda create -n codan_env codan
+conda activate codan_env
+```
+</details>
+<br>
+
 ```
 # download and unzip the vertebrate full model
 wget https://github.com/pedronachtigall/CodAn/raw/refs/heads/master/models/VERT_full.zip
