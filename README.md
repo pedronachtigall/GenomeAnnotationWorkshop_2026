@@ -439,6 +439,16 @@ unzip VERT_full.zip
 codan.py -t transcripts.fasta -o CodAn_output/ -m VERT_full/
 ```
 
+<details>
+<summary>Expand "How many proteins were predicted from the transcripts?" </summary>
+
+```
+grep -c ">" CodAn_output/PEP_sequences.fasta
+```
+
+</details>
+<br>
+
 ##### Generate the final protein set
 Here, we will merge the proteins downloaded from squamates and the species-specific proteins predicted from the transcriptomic data. But you take advantage of any other source of proteins for your target lineage.
 
