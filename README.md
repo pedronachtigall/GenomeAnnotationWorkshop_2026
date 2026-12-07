@@ -403,7 +403,7 @@ codan.py -t transcripts.fasta -o CodAn_output/ -m VERT_full/
 Here, we will merge the proteins downloaded from squamates and the species-specific proteins predicted from the transcriptomic data. But you take advantage of any other source of proteins for your target lineage.
 
 ```
-cat CodAn_output/PEP_sequences.fasta snake_lizard.protein.fasta > FINALProteinDB.fasta
+cat CodAn_output/PEP_sequences.fa snake_lizard.protein.fasta > FINALProteinDB.fasta
 ```
 
 ##### Run GALBA to perform gene annotation
