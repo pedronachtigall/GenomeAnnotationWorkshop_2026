@@ -377,18 +377,18 @@ samtools index ${SAMPLE}_mapped.sorted.bam
 done
 
 # merge bam files from more than one RNA-seq dataset
-samtools merge -o merged.bam *_mapped.sorted.bam
+samtools merge merged.bam VG_mapped.sorted.bam Kidney_mapped.sorted.bam
 samtools index merged.bam
 
 # retrieve transcripts
-stringtie -p 20 -o transcripts.gtf merged.bam
+stringtie -p 6 -o transcripts.gtf merged.bam
 gffread -w transcripts.fasta -g ../assembly/genome.soft.masked.fasta transcripts.gtf
 ```
 
 - The `-p` and `-@` parameters refer to the number of threads to use. Set it accordingly to your machine.
 
 <details>
-<summary>Expand "Extra tips to check assembled reads" </summary>
+<summary>Expand "Extra tips to check the mapped reads and assembled transcripts" </summary>
 
 To check the number and percentage of mapped reads, you can inspect the summary output by hisat2.
 
@@ -397,6 +397,13 @@ less VG_hisat2_summary.txt
 less Kidney_hisat2_summary.txt
 ```
 - What was the mapping rate? How many reads have aligned to the genome?
+
+To check the number of transcripts, you can easily run grep with count parameter in the FASTA file output by StringTie.
+
+```
+grep -c ">" transcripts.fasta
+```
+- How many transcripts were assembled?
 
 </details>
 <br>
