@@ -384,7 +384,7 @@ samtools index merged.bam
 
 # retrieve transcripts
 stringtie -p 20 -o transcripts.gtf merged.bam
-gffread -w transcripts.fasta -g Binsularis_primary_chromosomes.fasta transcripts.gtf
+gffread -w transcripts.fasta -g ../assembly/genome.soft.masked.fasta transcripts.gtf
 ```
 
 - The `-p` and `-@` parameters refer to the number of threads to use. Set it accordingly to your machine.
