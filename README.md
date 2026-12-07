@@ -415,7 +415,7 @@ grep -c ">" transcripts.fasta
 ```
 - How many transcripts were assembled?
 
-Remembers, these transcripts were assembled based on the merge mapped reads of VG and Kidney samples. So, they will contain transcripts expressed in both tissues. Will it change if we assemble transcripts using data from one tissue only? Why not give it a try to check how it goes?
+Remember, these transcripts were assembled based on the merge mapped reads of VG and Kidney samples. So, this set contain transcripts expressed in both tissues. Will it change if we assemble transcripts using data from one tissue only? Why not give it a try to check how it goes?
 
 </details>
 <br>
@@ -537,6 +537,16 @@ toxcodan-genome.py -c 6 -g ../assembly/genome.fasta -d Viperidae_db.fasta
 - The `-c` parameter refers to the number of threads to use. Set it accordingly to your machine.
 
 - *Note*: ToxCodAn-Genome was designed to annotate toxin genes, but it can be applied to annotate analogous cases of functional gene categories presenting similar genomic features to those observed in toxin families. For example, chemosensory genes, opsin genes, olfactory receptor genes, major histocompatibility complex genes, fetuin metalloproteinase inhibitor genes, hox genes, and any other gene family expanded during evolution and adaptation of lineages can be annotated by this tool. You may just need to create specific databases for you case study.
+
+<details>
+<summary>Expand "How many venom proteins were identified using ToxCodAn-Genome?" </summary>
+
+```
+grep -c ">" ToxCodAnGenome_output/toxin_annotation_pep.fasta
+```
+
+</details>
+<br>
 
 ### Manual inspection of genomic complex regions
 As mentioned before, gene annotation tools can accurately annotate most genes, mainly genes that are single loci (i.e., genes that contains only one copy in the genome). For genes that are highly duplicated and comprising a tandem array (i.e., two or more copies of the same gene located side by side), these tools often fail due to features comprising these genomic regions. In this sense, we need to manually inspect such genomic regions to ensure a comprehensive and error-free gene annotation.
