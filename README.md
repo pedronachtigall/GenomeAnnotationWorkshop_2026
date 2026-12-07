@@ -605,13 +605,53 @@ grep -c "SVMP" ToxCodAnGenome_output/toxin_annotation_pep.fasta
 ### Manual inspection of genomic complex regions
 As mentioned before, gene annotation tools can accurately annotate most genes, mainly genes that are single loci (i.e., genes that contains only one copy in the genome). For genes that are highly duplicated and comprising a tandem array (i.e., two or more copies of the same gene located side by side), these tools often fail due to features comprising these genomic regions. In this sense, we need to manually inspect such genomic regions to ensure a comprehensive and error-free gene annotation.
 
+We will inspect the venom genes of *Bothrops insularis* to learn how to review complex genomic regions. We will look specifically into the regions of SVMP (`Binsu_mi-4:`) and PLA2 ().
 
+In addition to what has been used for annotation, we can also perform protein alignment of known venom proteins to help on the review process. We will use [miniprot](https://github.com/lh3/miniprot) for the protein alignment in the genome. The protein set we will use are derived from the golden lancehead genome, but it is just to be practical for the Workshop.
+```
+miniprot -t6 --gff ../assembly/genome.fasta ../proteins/venom_protein.fasta > venom_protein_miniprot.gff
+```
 
+Let's open the genome and the following tracks in **IGV**:
+  * Reference assembly (`.fasta` + `.fai` index)
+  * Gene predictions from GALBA, Tiberius, Helixer, and ToxCodAn-Genome (`.gff3` or `.gtf`)
+  * Transcriptomic evidence: RNA-seq alignments (`.bam` + `.bai`) and/or assembled transcripts (`.gtf`/`.bed`)
+  * Protein homology alignments (`.gff`)
 
+Optionally, you can also add the repeat annotations (`.gff3`/`.bed` from RepeatMasker) to check for additional features.
 
+#### Load and configure tracks
+  * Open **IGV** and load your indexed reference genome (`Genomes > Load Genome from File`).
+  * Load the annotations, RNA-seq, protein homology, and/or repeat tracks (`File > Load from File` or just drag it to the viewer).
+  * Right-click on the RNA-seq `.bam` track and enable **Show Splice Junctions** (Sashimi plot) to easily visualize intron boundaries and read support.
 
+#### Identify problematic loci
+Let's scan the target regions and check for the features mentioned in class:
+    * **Split models:** A single gene broken into two or more adjacent models.
+    * **Merged (chimeric) models:** Two distinct neighboring genes falsely fused into one transcript.
+    * **Missing exons/UTRs:** RNA-seq coverage extending beyond the predicted start or stop codons.
+    * **Intron retention or false introns:** Splice junctions that contradict canonical splice sites (`GT-AG`) or RNA-seq read alignments.
 
+#### Evaluate evidence layers
+For each candidate locus, weigh the evidence in the following order of confidence:
+  * **RNA-seq:** Check read depth, exon-intron boundaries, and strand orientation. Look for consistent splice junctions across multiple reads.
+  * **Protein Homology:** Compare to known proteins from closely related species to confirm conserved exon structure, reading frame, and expected protein length.
+  * **OPTIONAL: Repeat Masks:** Check if predicted exons overlap with transposable elements (TEs) or low-complexity repeats, which often cause false-positive gene calls.
 
+#### Verify the CDSs (which is also an Open Reading Frames [ORFs])
+* Zoom in to the nucleotide/amino acid level in IGV to confirm:
+  * A valid start codon (`ATG`).
+  * An uninterrupted reading frame across all exon junctions.
+  * A valid stop codon (`TAA`, `TAG`, or `TGA`).
+* Flag models with internal stop codons or frameshifts as potential **pseudogenes** or **assembly errors** (verify underlying assembly quality using raw sequencing reads, if available).
+
+#### Document and edit gene models, when needed
+  * Record coordinates, gene IDs, and specific issues in a tracking spreadsheet (e.g., `gene_id`, `scaffold:start-end`, `issue_type`, `action_taken`, `evidence_used`).
+  * Apply structural edits directly in the annotation file.
+  * Run a validation tool (such as `gffread` or `AGAT`) to ensure formatting and phase integrity before downstream analysis:
+   ```bash
+   agat_sp_statistics.pl --gff curated_annotations.gff3 -o stats.txt
+   ```
 
 
 ## Closing remarks
