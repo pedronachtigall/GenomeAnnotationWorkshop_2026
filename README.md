@@ -259,7 +259,7 @@ This step can take a while. To make our life easier for the workshop, we have ma
 
 ```
 # run repeatmodeler
-BuildDatabase -name Bothrops_insularis -engine ncbi genome.fasta
+BuildDatabase -name Bothrops_insularis -engine ncbi ../assembly/genome.fasta
 RepeatModeler -pa 20 -engine ncbi -database Bothrops_insularis
 
 # add a prefix
