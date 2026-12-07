@@ -257,10 +257,21 @@ This step can take a while. To make our life easier for the workshop, we have ma
 <details>
 <summary>Expand "Repeat masking" </summary>
 
+If you are on an Apple Silicon Mac (Platform: osx-arm64), you might have some issues installing this as RepeatModeler rely on some perl libraries that are not available on an ARM Mac. You should make another environment to install it usins Rosetta
+
+```
+# Install Rosetta
+softwareupdate --install-rosetta --agree-to-license
+
+# Install with conda
+CONDA_SUBDIR=osx-64 conda create -n repeat_env -c conda-forge -c bioconda repeatmodeler
+conda activate repeat_env
+```
+
 ```
 # run repeatmodeler
-BuildDatabase -name Bothrops_insularis -engine ncbi ../assembly/genome.fasta
-RepeatModeler -pa 20 -engine ncbi -database Bothrops_insularis
+BuildDatabase -name Bothrops_insularis ../assembly/genome.fasta
+RepeatModeler -database Bothrops_insularis -threads 8
 
 # add a prefix
 sed 's/>/>Binsularis_/g' Bothrops_insularis-families.fa > Bothrops_insularis-families.prefix.fa
