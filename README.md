@@ -415,6 +415,8 @@ grep -c ">" transcripts.fasta
 ```
 - How many transcripts were assembled?
 
+Remembers, these transcripts were assembled based on the merge mapped reads of VG and Kidney samples. So, they will contain transcripts expressed in both tissues. Will it change if we assemble transcripts using data from one tissue only? Why not give it a try to check how it goes?
+
 </details>
 <br>
 
