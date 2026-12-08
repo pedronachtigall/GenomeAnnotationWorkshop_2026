@@ -566,6 +566,9 @@ There are also other methods to assess the quality of gene annotation. Such as:
 
 * RNA-seq read alignment rate when using the extracted gene sequences for one or more tissues may reveal whether the gene set is comprehensive. High mapping rates will indicate a complete gene set. However, remember that gene expression is tissue- and time-specific.
 
+* We can also compare the different annotation sets obtained by each approach to check which one has higher quality than the other. To do this, we can use [GffCompare](https://github.com/gpertea/gffcompare) to compare different GFF files derived from the same genome assembly. GffCompare inputs a “query” GFF to a “reference” GFF, and outputs a parseable text file (`.stats`) describing how well the base pairs, exons, introns, and transcripts match each other. This approach can be also useful when you have a set of manually curated genes and want to use these as a measure to check the overall gene annotation.
+    * A simple command can do the job: `gffcompare -r annotation1.gff annotation2.gff -o output_prefix`
+
 ### Visualization
 It can be highly valuable to visually inspect the different annotations we have obtained and the data that underlie it. This can be done with a genome browser such as IGV. It can be downloaded [here](https://igv.org/doc/desktop/#DownloadPage/).
 
@@ -681,10 +684,10 @@ Optionally, you can also add the repeat annotations (`.gff3`/`.bed` from RepeatM
 
 #### Identify problematic loci
 Let's scan the target regions and check for the features mentioned in class:
-    * **Split models:** A single gene broken into two or more adjacent models.
-    * **Merged (chimeric) models:** Two distinct neighboring genes falsely fused into one transcript.
-    * **Missing exons/UTRs:** RNA-seq coverage extending beyond the predicted start or stop codons.
-    * **Intron retention or false introns:** Splice junctions that contradict canonical splice sites (`GT-AG`) or RNA-seq read alignments.
+  * **Split models:** A single gene broken into two or more adjacent models.
+  * **Merged (chimeric) models:** Two distinct neighboring genes falsely fused into one transcript.
+  * **Missing exons/UTRs:** RNA-seq coverage extending beyond the predicted start or stop codons.
+  * **Intron retention or false introns:** Splice junctions that contradict canonical splice sites (`GT-AG`) or RNA-seq read alignments.
 
 #### Evaluate evidence layers
 For each candidate locus, weigh the evidence in the following order of confidence:
