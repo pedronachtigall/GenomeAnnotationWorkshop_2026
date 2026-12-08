@@ -142,7 +142,8 @@ GenomeAnnotationWorkshop_2026/
         ├── venom_protein.fasta
         └── protein.fasta
 ```
- - The data is based on real sources and it was subset for teaching reasons. Remember that it is not completed. 
+ - The data is based on real sources and it was subset for teaching reasons. Remember that it is not completed.
+ - All results obtained by following this workshop are available at the Zenodo repository DOI:[10.5281/zenodo.24979353](https://doi.org/10.5281/zenodo.24979353).
 
 ## Getting started
 
