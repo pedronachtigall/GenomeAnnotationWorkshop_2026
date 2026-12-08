@@ -515,7 +515,22 @@ galba.pl --threads 20 --genome=assembly/genome.soft.masked.fasta --prot_seq=FINA
 ```
 
 - The `--threads` parameter refers to the number of threads to use. Set it accordingly to your machine.
+- It may take a while to finish.
 
+
+<details>
+<summary>Expand "How many proteins and isoforms (transcripts from the same gene) were predicted by GALBA?" </summary>
+
+```
+# to count number of isoforms
+grep -c ">" GALBA/galba.aa
+
+# to count number of genes
+grep -c -w "gene" GALBA/galba.gtf 
+```
+
+</details>
+<br>
 
 #### Gene annotation: annotation transfer
 Annotation transfer or "liftover" is the computational process of mapping genomic coordinates and biological features (like genes, exons, or variants) from one reference genome assembly to an unannotated genome assembly. Briefly, annotations of an annotated genome are transferred to homologous intervals in the target genome. 
