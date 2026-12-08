@@ -297,6 +297,7 @@ A complete pipeline with commands and scripts used to perform the repeat annotat
 
 
 ### Gene annotation
+Genome annotation is the identification of functional, structural and repetitive elements along a genome assembly. The methods and computational tools to perform gene annotation are continuously improving. The gene models identified by the current methods can represent true positives (correct location and structure), false positives (e.g., a protein sequence that has high coding potential, but it is just a random piece of DNA that looks with an ORF-like sequence), and false negatives (e.g., real protein genes not identified in the annotation process). Then, it is relevant to use two or more approaches to achieve a more comprehensive genome annotation.
 
 #### Gene annotation: *ab initio*
 
