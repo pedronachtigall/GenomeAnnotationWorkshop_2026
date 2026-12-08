@@ -515,7 +515,7 @@ galba.pl --threads 20 --genome=assembly/genome.soft.masked.fasta --prot_seq=FINA
 ```
 
 - The `--threads` parameter refers to the number of threads to use. Set it accordingly to your machine.
-- It may take a while to finish.
+- It may take a while to finish (> 2 hours). To make our life easier for the workshop, we have made GALBA output available.
 
 
 <details>
