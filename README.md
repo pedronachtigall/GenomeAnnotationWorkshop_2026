@@ -298,7 +298,7 @@ A complete pipeline with commands and scripts used to perform the repeat annotat
 
 ### Gene annotation
 
-#### *ab initio*
+#### Gene annotation: *ab initio*
 
 Currently, the most used tools for *ab initio* gene prediction are [Tiberius](https://github.com/Gaius-Augustus/Tiberius) and [Helixer](https://github.com/usadellab/Helixer). Both are deep learning-based methods for *ab initio* eukaryotic gene structure prediction.
 
@@ -328,7 +328,7 @@ How many transcripts?
 <br>
 
 
-#### evidence-based
+#### Gene annotation: evidence-based
 There are tools designed to perform gene annotation using evidences, such as proteins and transcriptomic data. Here, we will use [GALBA](https://github.com/Gaius-Augustus/GALBA), which is a pipeline for fully automated prediction of protein coding gene structures with AUGUSTUS in novel eukaryotic genomes for the scenario where high quality proteins from one or several closely related species are available.
 
 ##### Design a protein set from closely related species
@@ -517,7 +517,7 @@ galba.pl --threads 20 --genome=assembly/genome.soft.masked.fasta --prot_seq=FINA
 - The `--threads` parameter refers to the number of threads to use. Set it accordingly to your machine.
 
 
-#### annotation transfer
+#### Gene annotation: annotation transfer
 Annotation transfer or "liftover" is the computational process of mapping genomic coordinates and biological features (like genes, exons, or variants) from one reference genome assembly to an unannotated genome assembly. Briefly, annotations of an annotated genome are transferred to homologous intervals in the target genome. 
 
 It is useful to transfer data from an older reference genome (e.g., human hg19) to a newer, more accurate version (e.g., human hg38) and/or to transfer well-studied annotations from a model organism onto a newly sequenced, closely related species (e.g., transfer annotations from the mouse ***Mus musculus*** to another mouse species).
@@ -540,6 +540,14 @@ Another useful strategy is to calculate basic gene statistics, such as the gene 
 ```
 agat_sp_statistics.pl --gff GALBA/galba.gtf -o stats.txt
 ```
+
+There are also other methods to assess the quality of gene annotation. Such as:
+
+* Calculate a global score of proteome accuracy, which can be obtained using [psauron](https://github.com/salzberg-lab/PSAURON). It is a machine-learning approach with a model trained on protein data from more than 1,000 species. Briefly, it provides provides a global accuracy score for a proteome, but also provides transcript scores, which can be useful for filtering potential false-positive gene models.
+
+* If there is a well-annotated genome from a closely related species available, you can take advantage of comparing protein using alignment tools, such as BLASTX and DIAMOND, to compare the proteins of both species. It may reveal wether the predicted gene models represent complete or near-complete protein predictions and also if your set of gene is comprehensive.
+
+* RNA-seq read alignment rate when using the extracted gene sequences for one or more tissues may reveal whether the gene set is comprehensive. High mapping rates will indicate a complete gene set. However, remember that gene expression is tissue- and time-specific.
 
 ### Visualization
 It can be highly valuable to visually inspect the different annotations we have obtained and the data that underlie it. This can be done with a genome browser such as IGV. It can be downloaded [here](https://igv.org/doc/desktop/#DownloadPage/).
