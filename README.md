@@ -94,7 +94,7 @@ For instance, we want to create an environment with `hisat2` and `samtools` for 
 ```
 # create the env
     # -y accept the resolved environment to be created
-conda create -y -n mapping_env -c bioconda hisat2 samtools
+conda create -y -n mapping_env -c bioconda hisat2 samtools seqkit gffread
 
 # activate the environment
 conda activate mapping_env
