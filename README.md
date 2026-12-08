@@ -500,6 +500,18 @@ galba.pl --threads 20 --genome=assembly/genome.soft.masked.fasta --prot_seq=FINA
 
 - The `--threads` parameter refers to the number of threads to use. Set it accordingly to your machine.
 
+
+#### annotation transfer
+Annotation transfer or "liftover" is the computational process of mapping genomic coordinates and biological features (like genes, exons, or variants) from one reference genome assembly to an unannotated genome assembly. Briefly, annotations of an annotated genome are transferred to homologous intervals in the target genome. 
+
+It is useful to transfer data from an older reference genome (e.g., human hg19) to a newer, more accurate version (e.g., human hg38) and/or to transfer well-studied annotations from a model organism onto a newly sequenced, closely related species (e.g., transfer annotations from the mouse ***Mus musculus*** to another mouse species).
+
+There are many tools to perform annotation transfer, such as [TOGA](https://github.com/hillerlab/TOGA), [LiftOff](https://github.com/agshumate/Liftoff), and [LiftOn](https://github.com/Kuanhao-Chao/LiftOn). Each one has its own pros and cons and the decision on which tool to use or not, will be heavily dependent on your target species and the availability of well-annotated reference genomes for closely related species.
+
+This approach can be limited by returning erroneous annotations and avoiding the identification of novel genes. For instance, complex genomic regions present features that represent issues for this approach. The proportion of repeat elements, duplications, deletions, and rearrangements are major issues not handled well by this approach, which results in a clean lift of annotations caused by low-quality genomic alignments in such regions.
+
+We will skip transfer annotation for this Workshop, but we strongly recommend you to learn about this approach in details, once it could be useful for your target species (i.e., if your target species has a well-annotated genome from a closely related species, it may be worth to give it a try). 
+
 #### Quality control
 After we have performed the genome annotation we need to know how it went. One commonly used tool for this is BUSCO (Benchmarking Universal Single-Copy Orthologs). BUSCO tells us the recovery of expected single-copy orthologs from well curated database, which can be found for different taxonomic classes, such as metazoa, molluscs, or sauropsidia. Typically we want to have as high a busco-score as possible, but since we are working on a small subset of the genome, we will not achieve this.
 
