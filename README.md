@@ -485,6 +485,22 @@ grep -c ">" CodAn_output/PEP_sequences.fasta
 </details>
 <br>
 
+**Important question to think about:** If we have retrieved transcripts from the target species using RNA-seq from the same species, why not using the annotation file from StringTie and the proteins predicted using CodAn as our final annotation file?
+
+<details>
+<summary>Expand to check the answer or think for yourself first </summary>
+
+We can use it as our final annotation; however, there is some key limitations here.
+
+ * **Expression can be tissue and temporal specific**: Genes that are not expressed in the sampled tissues, conditions, or developmental stages will be completely missed.
+ * **Partial gene models**: Low-coverage transcripts often assemble into partial transcripts rather than full-length genes (i.e., we end up with broken genes).
+ * **No functional or ORF distinction**: StringTie outputs transcript coordinates (GTF), not protein coding sequences (CDS) or gene functions; we still need to do additional steps to assign the coordinates of proteins predicted by CodAn to the genome. It needs to be followed by functional annotation to assign biological roles.
+
+If you have sampled several tissues and developmental time coupled to high depth of RNA-seq for your target species, it may be an approach to set your final annotation file.
+
+</details>
+<br>
+
 ##### Generate the final protein set
 Here, we will merge the proteins downloaded from squamates and the species-specific proteins predicted from the transcriptomic data. But you take advantage of any other source of proteins for your target lineage.
 
@@ -651,7 +667,7 @@ For each candidate locus, weigh the evidence in the following order of confidenc
   * **Protein Homology:** Compare to known proteins from closely related species to confirm conserved exon structure, reading frame, and expected protein length.
   * **OPTIONAL: Repeat Masks:** Check if predicted exons overlap with transposable elements (TEs) or low-complexity repeats, which often cause false-positive gene calls.
 
-#### Verify the CDSs (which is also an Open Reading Frames [ORFs])
+#### Verify the CDSs (a.k.a., open reading frames [ORFs])
 * Zoom in to the nucleotide/amino acid level in IGV to confirm:
   * A valid start codon (`ATG`).
   * An uninterrupted reading frame across all exon junctions.
@@ -667,6 +683,18 @@ For each candidate locus, weigh the evidence in the following order of confidenc
    ```
 
 There is a guide available to annotate and manually inspect venom genes as part of ToxCodAn-Genome tool here: [https://github.com/pedronachtigall/ToxCodAn-Genome/tree/main/Guide](https://github.com/pedronachtigall/ToxCodAn-Genome/tree/main/Guide). It was developed to resolve venom gene annotation, but it may fit to any complex genomic region and it will certainly help you and your peers on any genome annotation task. We recommend you to use it in your future research.
+
+### Filtering annotation
+
+It can be a critical quality-control step because raw genome annotation pipelines, especially *ab initio* tools, can predict many false-positive gene models. These false-positive can be a result of fragmented assembly artifacts or regions with statistical coding potential that are not tru proteins. Filtering the annotation can help to remove spurious anntoations.
+
+The most common red flag are gene models that are single-exon, unusually short, and show near-zero RNA-seq expression (but remember the details regarding tissue sampling). Such features reveal gene models that are candidates for removal, as genuine functional genes rarely share all three traits. Have in mind that there is no universal threshold, i.e., gene structure, intron length, and genome complexity vary wildly across organisms and gene families. Then, it needs to be carefully decided to your target species. You may need to iteractively fine-tune it to find an optimal threshold for your decision making. Effective filtering requires exploring your specific dataset (e.g., plotting length vs. expression distributions) to find a custom cutoff that removes false positives without sacrificing true biological discoveries. 
+
+Another relevant filtering relies on performing repeat-based filtering. Despite we use soft-mask genome the gene annotation step may predict gene models from transposable elements (TEs) and repetitive protein sequences. Repetitive elements can actually be long and actively expressed, meaning they can easily slip basic intrinsic filters of annotation tools. One approach to filter such repeat-based gene models is to align the predicted protein sequences against a curated repeat database (such as the repeat protein library distributed with [funannotate](https://github.com/nextgenusfs/funannotate)) using a fast aligner like [DIAMOND](https://github.com/bbuchfink/diamond) blastp to identify genes that are actually transposases, reverse transcriptases, or viral remnants.
+
+The filtering step of a genome annotation to remove false-positives will certainly help in your downstream analysis. It is also beneficial to avoid that erroneous annotations can be maintained for use in future genome annotation projects.
+
+We are not covering this step in this Workshop, but we strongly recommend you to include it in your analysis.
 
 ## Closing remarks
 Thanks you for reaching to the end of this Workshop! We hope you had learned novel skills that will help you move forward with your own projects.
