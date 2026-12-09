@@ -154,7 +154,7 @@ cd GenomeAnnotationWorkshop_2026/data/
 mkdir results && cd results/
 
 # decompress the genome files to be used in the analysis
-gzip -d ../assembly/*.fasta.gz
+gzip -d -k ../assembly/*.fasta.gz
 ```
 
 Before starting, it is important to know about the file formats commonly used in the gene annotation process, such as FASTA/Q, GFF/GTF, BED and SAM/BAM. If you are not familiar with these file formats, expand the summary below to learn more about them. If these formats don't give you nightmares, just move to the next step!
@@ -307,10 +307,10 @@ Currently, the most used tools for *ab initio* gene prediction are [Tiberius](ht
 Both tools have available web-servers that allow us to easily perform gene prediction for small jobs (up to 500Mb genome size in Tiberius and up to 1Gb genome size in Helixer). Let's take advantage of this feature for the Workshop.
 
 - Tiberius web-server: [https://bioinf.uni-greifswald.de/tiberius/](https://bioinf.uni-greifswald.de/tiberius/).
-    - set it to use the `Vertebrates` clade model
+    - set it to use the `genome.soft.masked.fasta.gz` as input and the `Vertebrates` clade model
 
 - Helixer webserver: [https://www.plabipd.de/helixer_main.html](https://www.plabipd.de/helixer_main.html)
-    - set it to use the `Vertebrate` lineage-specific mode
+    - set it to use the `genome.soft.masked.fasta` as input and the `Vertebrate` lineage-specific mode
 
 <details>
 <summary>Expand "Quick inspection of ab initio annotations" </summary>
